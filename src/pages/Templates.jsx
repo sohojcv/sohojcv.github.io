@@ -40,7 +40,7 @@ export default function Templates() {
     <section className="hero">
       <div className="hero-copy">
         <span className="pill">{tr('Explore CV Templates')}</span>
-        <h1 className="count-title"><em>{free}</em> {tr('free CV templates')}</h1>
+        <h1 className="count-title"><em>{free}+</em> {tr('free CV templates')}</h1>
         <p>{tr('Find the perfect professional CV template for your career.')}</p>
         <div className="hero-actions">
           <button type="button" className="btn btn-primary" onClick={() => browse('')}>{tr('Browse templates')}</button>
