@@ -23,6 +23,8 @@ export function toDisplay(data) {
       ...data.basics,
       links: [data.basics.linkedin, data.basics.github, data.basics.portfolio, ...data.basics.links].filter(Boolean),
     },
+    // Education shows only the passing year (stored as `end`).
+    education: data.education.map((e) => ({ ...e, start: '', end: monthYear(e.end) })),
     experience: data.experience.map(period),
     internships: (data.internships || []).map(period),
     volunteer: (data.volunteer || []).map(period),

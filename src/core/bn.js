@@ -520,4 +520,8 @@ export const bn = {
   'Support payments': 'সাপোর্ট পেমেন্ট',
   'If you choose to support us, you pay on SupportKori, an outside service. We do not receive your card or wallet details.': 'সাপোর্ট করতে চাইলে পেমেন্ট হয় SupportKori-তে, যা বাইরের একটি সেবা। আপনার card বা wallet-এর তথ্য আমরা পাই না।',
   'Last updated: 27 December 2026': 'সর্বশেষ আপডেট: ২৭ ডিসেম্বর ২০২৬',
+  'Please write your name.': 'আপনার নাম লিখুন।',
+  'Please enter a valid email address.': 'সঠিক ইমেইল ঠিকানা দিন।',
+  'Please write your message.': 'আপনার মেসেজ লিখুন।',
+  'Passing year': 'পাসের বছর',
 };

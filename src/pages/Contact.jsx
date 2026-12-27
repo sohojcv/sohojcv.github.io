@@ -7,6 +7,9 @@ import { CONTACT_EMAIL, FACEBOOK_URL } from '../core/config.js';
 import { canSendMessage, sendMessage } from '../services/contact.js';
 import { useT } from '../components/i18n.jsx';
 
+// Stricter than the browser check, which accepts addresses like a@b.
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
 const empty = { name: '', email: '', subject: '', message: '' };
 
 const Info = ({ icon, label, title, children }) => (
@@ -36,8 +39,11 @@ export default function Contact() {
 
   async function submit(event) {
     event.preventDefault();
-    if (['name', 'email', 'message'].some((key) => !form[key].trim())) {
-      setStatus('Please fill in your name, email and message.');
+    const warning = (!form.name.trim() && 'Please write your name.')
+      || (!EMAIL.test(form.email.trim()) && 'Please enter a valid email address.')
+      || (!form.message.trim() && 'Please write your message.');
+    if (warning) {
+      setStatus(warning);
       return;
     }
     setSending(true);
@@ -73,7 +79,7 @@ export default function Contact() {
           </ul>
           <p className="privacy-note">{tr('We use your details only to reply. No newsletters.')}</p>
         </section>
-        <form className="card contact-form" onSubmit={submit}>
+        <form className="card contact-form" onSubmit={submit} noValidate>
           <h2>{tr('Send us a message')}</h2>
           <p className="muted">{tr('Fill in the form below.')}</p>
           <div className="pair">

@@ -55,8 +55,7 @@ const sections = [
     { key: 'degree', label: 'Degree' },
     { key: 'school', label: 'School' },
     { key: 'location', label: 'Location' },
-    { key: 'start', label: 'Start' },
-    { key: 'end', label: 'End' },
+    { key: 'end', label: 'Passing year' },
     { key: 'result', label: 'Result' },
   ]],
   ['trainings', 'Training', [
