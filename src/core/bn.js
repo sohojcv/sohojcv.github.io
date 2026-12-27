@@ -524,4 +524,5 @@ export const bn = {
   'Please enter a valid email address.': 'সঠিক ইমেইল ঠিকানা দিন।',
   'Please write your message.': 'আপনার মেসেজ লিখুন।',
   'Passing year': 'পাসের বছর',
+  'Did you mean {domain}? Please check your email.': 'আপনি কি {domain} লিখতে চেয়েছিলেন? ইমেইলটি দেখে নিন।',
 };

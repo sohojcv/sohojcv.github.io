@@ -10,6 +10,14 @@ import { useT } from '../components/i18n.jsx';
 // Stricter than the browser check, which accepts addresses like a@b.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+// Common slips in popular domains, so a reply does not go to the wrong address.
+const TYPOS = {
+  'gmail.co': 'gmail.com', 'gmail.cm': 'gmail.com', 'gmail.con': 'gmail.com', 'gmial.com': 'gmail.com',
+  'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com',
+  'yahoo.co': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yaho.com': 'yahoo.com',
+  'hotmail.co': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'outlook.co': 'outlook.com', 'outlook.con': 'outlook.com',
+};
+
 const empty = { name: '', email: '', subject: '', message: '' };
 
 const Info = ({ icon, label, title, children }) => (
@@ -39,6 +47,11 @@ export default function Contact() {
 
   async function submit(event) {
     event.preventDefault();
+    const domain = TYPOS[form.email.trim().split('@')[1]?.toLowerCase()];
+    if (form.name.trim() && domain) {
+      setStatus({ text: 'Did you mean {domain}? Please check your email.', domain });
+      return;
+    }
     const warning = (!form.name.trim() && 'Please write your name.')
       || (!EMAIL.test(form.email.trim()) && 'Please enter a valid email address.')
       || (!form.message.trim() && 'Please write your message.');
@@ -91,7 +104,7 @@ export default function Contact() {
           {/* Spam trap: people never see or tick this. */}
           <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
           <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending} aria-busy={sending}>{sending && <span className="spinner" aria-hidden="true" />}{tr('Send message')}</button>
-          <p role="status">{tr(ready === false ? 'The email form is not set up yet.' : status)}</p>
+          <p role="status">{ready === false ? tr('The email form is not set up yet.') : status.domain ? tr(status.text, { domain: status.domain }) : tr(status)}</p>
           <p className="muted">{tr('Your message is delivered by Web3Forms. See the')} <Link to="/privacy">{tr('Privacy Policy')}</Link>.</p>
         </form>
       </div>
