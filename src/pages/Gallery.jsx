@@ -98,11 +98,12 @@ export default function Gallery() {
         <h2 className="section-title">{tr('CV tips')}</h2>
         <p className="section-text">{tr('Small changes that make a CV easier to read.')}</p>
         <ol className="tips">
-          {tips.map(([title, text], i) => (
+          {tips.map(([title, text]) => (
             <li key={title}>
-              <span className="tip-num">{String(i + 1).padStart(2, '0')}</span>
-              <h3>{tr(title)}</h3>
-              <p>{tr(text)}</p>
+              <article className="box">
+                <h3>{tr(title)}</h3>
+                <p>{tr(text)}</p>
+              </article>
             </li>
           ))}
         </ol>
