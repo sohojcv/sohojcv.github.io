@@ -67,9 +67,13 @@ export default function Services() {
       <section className="band">
         <div className="wrap">
           <h2 className="section-title">{tr('How it works')}</h2>
-          <ol className="steps">
-            {process.map(([title, text]) => (
-              <li key={title} className="box"><strong>{tr(title)}</strong><span>{tr(text)}</span></li>
+          <ol className="tips">
+            {process.map(([title, text], i) => (
+              <li key={title}>
+                <span className="tip-num">{String(i + 1).padStart(2, '0')}</span>
+                <h3>{tr(title)}</h3>
+                <p>{tr(text)}</p>
+              </li>
             ))}
           </ol>
         </div>
