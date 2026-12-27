@@ -511,4 +511,13 @@ export const bn = {
   'Make your banner': 'আপনার ব্যানার বানান',
   'Recommended for {name}': '{name}-এর জন্য উপযোগী',
   'Other templates': 'অন্য টেমপ্লেট',
+  'Support SohojCV': 'SohojCV-কে সাপোর্ট করুন',
+  'SohojCV is free to use. If it helped you, you can support it.': 'SohojCV ব্যবহার করা ফ্রি। কাজে লাগলে আপনি চাইলে সাপোর্ট করতে পারেন।',
+  'Your support helps pay for a domain and new templates.': 'আপনার সাপোর্ট domain আর নতুন টেমপ্লেটের খরচে সাহায্য করবে।',
+  'Support is optional. All features stay free.': 'সাপোর্ট করা ঐচ্ছিক। সব ফিচার ফ্রি থাকবে।',
+  'Support on SupportKori': 'SupportKori-তে সাপোর্ট করুন',
+  'The payment is handled by SupportKori on its own website.': 'পেমেন্ট SupportKori তাদের নিজের ওয়েবসাইটে নেয়।',
+  'Support payments': 'সাপোর্ট পেমেন্ট',
+  'If you choose to support us, you pay on SupportKori, an outside service. We do not receive your card or wallet details.': 'সাপোর্ট করতে চাইলে পেমেন্ট হয় SupportKori-তে, যা বাইরের একটি সেবা। আপনার card বা wallet-এর তথ্য আমরা পাই না।',
+  'Last updated: 27 December 2026': 'সর্বশেষ আপডেট: ২৭ ডিসেম্বর ২০২৬',
 };

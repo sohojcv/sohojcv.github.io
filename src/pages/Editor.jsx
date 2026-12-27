@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import CVForm from '../components/CVForm.jsx';
 import Loading from '../components/Loading.jsx';
 import Preview from '../components/Preview.jsx';
+import SupportCard from '../components/SupportCard.jsx';
 import { downloadCV } from '../components/download.js';
 import { cvText } from '../core/checks.js';
 import { getCountry, templateForCountry } from '../core/countries.js';
@@ -155,6 +156,7 @@ export default function Editor({ draftKey }) {
         <CVForm data={cv.data} template={template} step={step} onStep={setStep} onChange={change} />
         <Preview template={template} data={cv.data} editing />
       </div>
+      <SupportCard />
     </div>
   );
 }

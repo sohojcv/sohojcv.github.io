@@ -11,6 +11,7 @@ import PhotoTool from './pages/PhotoTool.jsx';
 import Privacy from './pages/Privacy.jsx';
 import Services from './pages/Services.jsx';
 import SummaryTool from './pages/SummaryTool.jsx';
+import Support from './pages/Support.jsx';
 import Gallery from './pages/Gallery.jsx';
 import Templates from './pages/Templates.jsx';
 import useSmoothLocation from './components/useSmoothLocation.js';
@@ -44,6 +45,7 @@ export default function App() {
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
+            <Route path="/support" element={<Support />} />
             <Route path="/tools/photo" element={<PhotoTool />} />
             <Route path="/tools/passport" element={<PassportTool />} />
             <Route path="/tools/ats" element={<AtsTool />} />

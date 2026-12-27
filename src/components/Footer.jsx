@@ -27,7 +27,7 @@ export default function Footer() {
           title={tr('Templates')}
           links={[...templates.slice(0, 5).map((t) => [`/editor/${t.id}`, t.name]), ['/templates', tr('View all {n} templates', { n: templates.length })]]}
         />
-        <Column title={tr('Company')} links={[['/services', tr('Services')], ['/about', tr('About')], ['/contact', tr('Contact')], ['/privacy', tr('Privacy Policy')]]} />
+        <Column title={tr('Company')} links={[['/services', tr('Services')], ['/about', tr('About')], ['/contact', tr('Contact')], ['/support', tr('Support SohojCV')], ['/privacy', tr('Privacy Policy')]]} />
       </div>
       <div className="footer-bottom">
         <span>© 2026 SohojCV</span>
