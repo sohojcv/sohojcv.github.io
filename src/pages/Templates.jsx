@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import TemplateCard from '../components/TemplateCard.jsx';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
@@ -66,6 +67,14 @@ export default function Templates() {
       {shown.length === 0 && <p className="section-text" role="status">{tr('No templates match your search.')}</p>}
       <div className="grid">
         {shown.map((t) => <TemplateCard key={t.id} template={t} onView={setViewing} details />)}
+        {!category && !words && (
+          <div className="tile soon">
+            <b aria-hidden="true">+</b>
+            <strong>{tr('More templates coming soon')}</strong>
+            <p>{tr('New designs are on the way.')}</p>
+            <Link className="btn" to="/contact">{tr('Suggest a design')}</Link>
+          </div>
+        )}
       </div>
       {viewing && <TemplateViewer template={viewing} onClose={() => setViewing(null)} />}
     </div>

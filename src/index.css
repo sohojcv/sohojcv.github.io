@@ -106,6 +106,10 @@ main { min-height: 70vh; }
 .tile { display: flex; flex-direction: column; gap: 8px; padding: 12px 12px 14px; color: inherit; text-decoration: none; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 5px 0 #d3dee0, 0 12px 26px #13231e14; transition: translate .35s cubic-bezier(.22, 1, .36, 1), box-shadow .35s, border-color .3s; }
 .tile:hover { translate: 0 -4px; border-color: #a9c6b9; box-shadow: 0 7px 0 #cbd8da, 0 22px 36px #0f4c3a26; }
 .tile-name strong { font-family: var(--display); font-size: var(--t-lead); }
+.tile.soon { justify-content: center; align-items: center; min-height: 320px; padding: 28px 20px; text-align: center; background: #edf2f0; border: 2px dashed var(--gold); }
+.soon b { display: grid; place-items: center; width: 64px; height: 64px; font: 700 34px var(--display); color: var(--ink); background: var(--gold); border-radius: 50%; }
+.soon strong { font-family: var(--display); font-size: var(--t-lead); }
+.soon p { margin: 0 0 8px; color: var(--muted); }
 .tile-open { padding: 10px; background: #edf2f0; border-radius: var(--radius); }
 .tile .thumb { box-shadow: 0 6px 16px #13231e24; }
 .tile-name { display: flex; justify-content: space-between; align-items: center; }
