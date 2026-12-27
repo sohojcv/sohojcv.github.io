@@ -5,3 +5,7 @@ export const PORTFOLIO_URL = 'https://didarulrana.github.io/';
 
 // Shown on the Contact page.
 export const CONTACT_EMAIL = 'ranadidarulislam@gmail.com';
+
+// Google Analytics 4. Empty turns visit counting off.
+export const GA_ID = 'G-HR5PFVNNS0';
+export const GA_HOST = 'sohojcv.github.io';

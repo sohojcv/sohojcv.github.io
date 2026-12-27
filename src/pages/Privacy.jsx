@@ -18,7 +18,7 @@ export default function Privacy() {
       <h2>{tr('Hosting')}</h2>
       <p>{tr('The site is hosted on GitHub Pages. GitHub may record technical data such as your IP address when you visit.')}</p>
       <h2>{tr('Cookies and tracking')}</h2>
-      <p>{tr('This site does not set cookies and has no ads or analytics.')}</p>
+      <p>{tr('We use Google Analytics to count visits. It sets cookies and records which pages are opened, with general details such as your country and device type. What you type in your CV is not sent to it. There are no ads.')}</p>
       <h2>{tr('Questions')}</h2>
       <p><Link to="/contact">{tr('Go to the Contact page')}</Link></p>
     </div>

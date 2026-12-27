@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Route, Routes, useLocation, useParams } from 'react-router-dom';
 import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
@@ -14,6 +15,7 @@ import SummaryTool from './pages/SummaryTool.jsx';
 import Support from './pages/Support.jsx';
 import Gallery from './pages/Gallery.jsx';
 import Templates from './pages/Templates.jsx';
+import { trackPage } from './services/analytics.js';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
 import MyCVs from './pages/MyCVs.jsx';
@@ -29,6 +31,10 @@ function EditorRoute() {
 
 export default function App() {
   const location = useSmoothLocation();
+
+  useEffect(() => {
+    trackPage(location.pathname);
+  }, [location.pathname]);
 
   return (
     <>

@@ -395,7 +395,7 @@ export const bn = {
   'Hosting': 'হোস্টিং',
   'The site is hosted on GitHub Pages. GitHub may record technical data such as your IP address when you visit.': 'সাইটটি GitHub Pages-এ আছে। ভিজিট করলে GitHub আপনার IP ঠিকানার মতো কারিগরি তথ্য রাখতে পারে।',
   'Cookies and tracking': 'কুকি ও ট্র্যাকিং',
-  'This site does not set cookies and has no ads or analytics.': 'এই সাইট কোনো কুকি রাখে না, বিজ্ঞাপন বা অ্যানালিটিক্সও নেই।',
+  'We use Google Analytics to count visits. It sets cookies and records which pages are opened, with general details such as your country and device type. What you type in your CV is not sent to it. There are no ads.': 'কতজন সাইটে আসছেন তা গুনতে আমরা Google Analytics ব্যবহার করি। এটি কুকি রাখে এবং কোন পেজ খোলা হলো, সাথে আপনার দেশ ও ডিভাইসের ধরনের মতো সাধারণ তথ্য রেকর্ড করে। CV-তে আপনি যা লেখেন তা সেখানে পাঠানো হয় না। কোনো বিজ্ঞাপন নেই।',
   'Questions': 'প্রশ্ন থাকলে',
   'Go to the Contact page': 'যোগাযোগ পাতায় যান',
 
