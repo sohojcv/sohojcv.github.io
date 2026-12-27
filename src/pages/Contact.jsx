@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Icon from '../components/Icon.jsx';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import Faq from '../components/Faq.jsx';
 import Field from '../components/Field.jsx';
 import { CONTACT_EMAIL, FACEBOOK_URL } from '../core/config.js';
@@ -105,7 +105,6 @@ export default function Contact() {
           <input type="checkbox" name="botcheck" hidden tabIndex={-1} autoComplete="off" />
           <button type="submit" className="btn btn-primary btn-wide" disabled={!ready || sending} aria-busy={sending}>{sending && <span className="spinner" aria-hidden="true" />}{tr('Send message')}</button>
           <p role="status">{ready === false ? tr('The email form is not set up yet.') : status.domain ? tr(status.text, { domain: status.domain }) : tr(status)}</p>
-          <p className="muted">{tr('Your message is delivered by Web3Forms. See the')} <Link to="/privacy">{tr('Privacy Policy')}</Link>.</p>
         </form>
       </div>
       <Faq />
