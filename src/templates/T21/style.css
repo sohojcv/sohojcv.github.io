@@ -35,4 +35,5 @@
   .t21 .t21-body { min-height: 279mm; }
   .t21 .t21-main { padding: 3mm 6mm; }
   .t21 aside .t21-item { break-inside: avoid; }
+  .t21 .t21-item:not(:has(li)) { break-inside: avoid; }
 }

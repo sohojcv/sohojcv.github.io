@@ -528,4 +528,13 @@ export const bn = {
   'More templates coming soon': 'আরও টেমপ্লেট শীঘ্রই আসছে',
   'New designs are on the way.': 'নতুন ডিজাইন তৈরি হচ্ছে।',
   'Suggest a design': 'ডিজাইনের পরামর্শ দিন',
+  'A green header card with a round photo over one clear column.': 'সবুজ হেডার ও গোল ছবির নিচে পরিষ্কার এক কলাম।',
+  'Skill chips beside a slate header with your summary.': 'গাঢ় হেডারে summary, পাশে skill-এর tag।',
+  'A navy side column with gold headings and dates.': 'নেভি পাশের কলাম, সোনালি শিরোনাম ও তারিখ।',
+  'A large name, a blue side column and an experience timeline.': 'বড় নাম, নীল পাশের কলাম ও অভিজ্ঞতার timeline।',
+  'A grey side column and a shaded band for your name and contacts.': 'ধূসর পাশের কলাম, নাম ও যোগাযোগের জন্য আলাদা অংশ।',
+  'Dates and companies on the left of a timeline, details on the right.': 'timeline-এর বামে তারিখ ও company, ডানে বিস্তারিত।',
+  'Navy headings and two column skills in one clean page flow.': 'নেভি শিরোনাম ও দুই কলামে skill, গোছানো লেআউট।',
+  'Teal rules with a tinted box for your key achievements.': 'টিল রঙের লাইন ও প্রধান অর্জনের জন্য আলাদা বক্স।',
+  'A traditional serif CV with a small photo and ruled headings.': 'ছোট ছবি ও লাইন দেওয়া শিরোনামে ঐতিহ্যবাহী CV।',
 };

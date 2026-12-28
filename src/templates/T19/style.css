@@ -32,4 +32,5 @@
   .t19 .t19-head, .t19 li { break-inside: avoid; }
   .t19 .t19-body { min-height: 270mm; padding: 0 1mm; }
   .t19 header, .t19 aside .t19-item { break-inside: avoid; }
+  .t19 .t19-item:not(:has(li)) { break-inside: avoid; }
 }

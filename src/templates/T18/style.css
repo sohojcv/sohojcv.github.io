@@ -30,4 +30,5 @@
   .t18 .t18-head, .t18 li { break-inside: avoid; }
   .t18 { padding: 2mm 3mm; }
   .t18 header { break-inside: avoid; }
+  .t18 .t18-item:not(:has(li)) { break-inside: avoid; }
 }

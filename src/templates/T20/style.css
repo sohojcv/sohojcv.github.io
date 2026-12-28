@@ -31,4 +31,5 @@
   .t20 .t20-body { min-height: 279mm; }
   .t20 .t20-main { padding: 3mm 6mm; }
   .t20 aside .t20-item { break-inside: avoid; }
+  .t20 .t20-item:not(:has(li)) { break-inside: avoid; }
 }
