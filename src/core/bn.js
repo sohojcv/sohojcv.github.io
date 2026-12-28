@@ -537,4 +537,5 @@ export const bn = {
   'Section names in a side column with clean navy lines.': 'নেভি লাইন আর পাশের কলামে section-এর নাম।',
   'A teal header, bar headings and boxed achievements.': 'টিল হেডার, বার শিরোনাম ও বক্সে প্রধান অর্জন।',
   'A centred serif CV with headings between two rules.': 'মাঝখানে সাজানো serif CV, দুই লাইনের মাঝে শিরোনাম।',
+  'Blue headings, a dark name card under your photo and language dots.': 'নীল শিরোনাম, ছবির নিচে নামের কার্ড ও ভাষার dot।',
 };
