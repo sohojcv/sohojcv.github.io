@@ -1,0 +1,33 @@
+.t18 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #4a4a4a; font-family: Calibri, Carlito, 'Segoe UI', Arial, 'Noto Sans Bengali', sans-serif; font-size: 9.4pt; line-height: 1.5; overflow-wrap: anywhere; }
+.t18 h1, .t18 h2, .t18 h3 { margin: 0; color: inherit; font-family: Calibri, Carlito, 'Segoe UI', Arial, 'Noto Sans Bengali', sans-serif; letter-spacing: normal; line-height: 1.3; }
+.t18 h3 { font-size: 1.06em; font-weight: 700; }
+.t18 p { margin: 1.5mm 0 0; white-space: pre-line; }
+.t18 ul { margin: 1.5mm 0 0; padding-left: 5mm; }
+.t18 section + section { margin-top: 6mm; }
+.t18 .t18-item + .t18-item { margin-top: 3.5mm; }
+.t18 svg { width: 3.6mm; height: 3.6mm; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; }
+.t18 { padding: 11mm 11mm 9mm; }
+.t18 header { display: flex; align-items: center; gap: 9mm; margin-bottom: 6mm; padding: 7mm 8mm; color: #e8f0ec; background: #174a37; }
+.t18 header > div { min-width: 0; flex: 1; }
+.t18 .t18-photo { flex: none; width: 36mm; height: 36mm; object-fit: cover; border: 1.2mm solid #fff; border-radius: 50%; }
+.t18 h1 { color: #fff; font-size: 18pt; }
+.t18 .t18-title { color: #9fe0c0; font-size: 11pt; font-weight: 700; }
+.t18 ul.t18-contacts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5mm 6mm; margin: 4mm 0 0; padding: 0; list-style: none; font-size: 8.6pt; }
+.t18 .t18-skills { margin-top: 3mm; color: #b9d8c9; font-size: 8.6pt; }
+.t18 h2 { margin-bottom: 3mm; padding-bottom: 1.2mm; border-bottom: .6mm solid #1c1c1c; color: #1c1c1c; font-size: 11pt; font-weight: 700; text-transform: uppercase; }
+.t18 section + section, .t18 .t18-summary + section { margin-top: 5.5mm; }
+.t18 .t18-summary p { margin: 0; padding: 2.5mm 4mm; background: #f8f7f2; border-left: 1mm solid #2c7a57; }
+.t18 h3 { color: #1c1c1c; }
+.t18 .t18-row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }
+.t18 .t18-date { flex: none; color: #888; font-family: 'Courier New', Courier, monospace; font-size: 8.4pt; }
+.t18 .t18-org { color: #17603f; font-weight: 700; }
+.t18 li + li { margin-top: 1mm; }
+.t18 .t18-contacts li + li { margin-top: 0; }
+
+@media print {
+  .t18 { display: block; width: auto; min-height: 0; margin: 0; }
+  .t18 h2, .t18 h3, .t18 .t18-head { break-after: avoid; }
+  .t18 .t18-head, .t18 li { break-inside: avoid; }
+  .t18 { padding: 2mm 3mm; }
+  .t18 header { break-inside: avoid; }
+}
