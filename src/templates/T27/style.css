@@ -40,11 +40,23 @@
 .t27 .t27-list .t27-item + .t27-item { margin-top: 1.5mm; }
 .t27 .t27-refs .t27-items { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 6mm; }
 .t27 .t27-refs .t27-item { margin: 0; }
+.t27 aside p { text-align: justify; }
+.t27 .t27-qr { display: block; width: 28mm; height: 28mm; margin: 4mm auto 0; object-fit: contain; }
+.t27 aside .t27-brands h2 { text-align: center; }
+.t27 .t27-brands .t27-items { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm 5mm; align-items: center; justify-items: center; padding-top: 3mm; }
+.t27 .t27-brands .t27-item { margin: 0; text-align: center; }
+.t27 .t27-brands img { width: 100%; max-width: 24mm; height: 17mm; object-fit: contain; }
+.t27 .t27-main ol { margin: 0; padding-left: 4mm; }
+.t27 dl { margin: 1mm 0 0; }
+.t27 dl div { display: grid; grid-template-columns: 36mm minmax(0, 1fr); }
+.t27 dt, .t27 dd { margin: 0; }
 
 @media print {
   .t27 { display: block; width: auto; min-height: 0; margin: 0; }
   .t27 h2, .t27 h3, .t27 .t27-head { break-after: avoid; }
   .t27 .t27-head, .t27 li { break-inside: avoid; }
+  .t27 .t27-brands { break-before: page; break-inside: avoid; }
+  .t27 { -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   .t27 .t27-body { min-height: 265mm; gap: 6mm; padding: 0 2mm; }
   .t27 header, .t27 .t27-item:not(:has(li)) { break-inside: avoid; }
   .t27 .t27-photo { height: 48mm; }

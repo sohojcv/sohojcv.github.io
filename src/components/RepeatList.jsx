@@ -1,5 +1,6 @@
 import DateField from './DateField.jsx';
 import Field, { LinesField } from './Field.jsx';
+import PhotoField from './PhotoField.jsx';
 import { useT } from './i18n.jsx';
 
 export default function RepeatList({ title, fields, items, onChange }) {
@@ -22,7 +23,9 @@ export default function RepeatList({ title, fields, items, onChange }) {
       {items.map((item, index) => (
         <div className="entry" key={index}>
           {fields.map((f) =>
-            f.lines ? (
+            f.image ? (
+              <PhotoField key={f.key} label={f.label} removeLabel="Remove image" type="image/png" value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
+            ) : f.lines ? (
               <LinesField key={f.key} label={f.label} value={item[f.key]} onChange={(v) => update(index, f.key, v)} />
             ) : f.date ? (
               <DateField key={f.key} label={f.label} value={item[f.key]} allowPresent={f.present} onChange={(v) => update(index, f.key, v)} />

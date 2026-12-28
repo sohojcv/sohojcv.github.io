@@ -18,6 +18,7 @@ export function createEmptyData() {
     hobbies: [],
     awards: [], // { name, year }
     software: [], // "Name 80%"
+    brands: [], // { name, logo }
     custom: [], // { id, title, bullets[] }
     order: {}, // { templateId: section ids }; each design keeps its own order
     hidden: [], // section ids left out of the CV

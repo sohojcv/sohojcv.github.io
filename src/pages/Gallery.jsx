@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
-import { demoData } from '../core/demo.js';
+import { demoFor } from '../core/demo.js';
 import TemplateCarousel from '../components/TemplateCarousel.jsx';
 import Faq from '../components/Faq.jsx';
 import Icon from '../components/Icon.jsx';
@@ -41,7 +41,7 @@ export default function Gallery() {
         {/* Real pages from the templates; wide screens only. */}
         {featured.length > 1 && (
           <div className="hero-pages" aria-hidden="true">
-            {[featured[1], featured[0]].map((t) => <Thumbnail key={t.id} template={t} data={demoData} />)}
+            {[featured[1], featured[0]].map((t) => <Thumbnail key={t.id} template={t} data={demoFor(t)} />)}
           </div>
         )}
       </section>

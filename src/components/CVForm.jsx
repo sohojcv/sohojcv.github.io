@@ -76,6 +76,11 @@ const sections = [
     { key: 'name', label: 'Name' },
     { key: 'desc', label: 'Description' },
     { key: 'link', label: 'Link' },
+    { key: 'image', label: 'Picture or QR code', image: true },
+  ]],
+  ['brands', 'Brands', [
+    { key: 'name', label: 'Brand name' },
+    { key: 'logo', label: 'Logo', image: true },
   ]],
   ['awards', 'Awards', [
     { key: 'name', label: 'Award' },
@@ -104,7 +109,7 @@ const steps = [
     hint: 'Put your latest job first. Write one task per line, with numbers if you can.' },
   { title: 'Education', sections: ['education', 'certifications', 'trainings', 'workshops', 'awards'],
     hint: 'Put your latest degree first. If you are still studying, write the expected year.' },
-  { title: 'Skills', sections: ['skills', 'software', 'languages', 'projects', 'hobbies'],
+  { title: 'Skills', sections: ['skills', 'software', 'languages', 'projects', 'brands', 'hobbies'],
     hint: 'List skills that match the job you are applying for, one per line.' },
   { title: 'Final details', sections: ['references', 'personal'], basics: ['declaration'],
     hint: 'Ask before you list someone as a reference. Empty fields do not show on the CV.' },

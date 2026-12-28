@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Thumbnail from './Thumbnail.jsx';
-import { demoData } from '../core/demo.js';
+import { demoFor } from '../core/demo.js';
 import { useT } from './i18n.jsx';
 
 // One template with its preview and buttons. `details` adds the category and description.
@@ -9,7 +9,7 @@ export default function TemplateCard({ template, onView, details }) {
   return (
     <article className="tile">
       <div className="tile-open" onClick={() => onView(template)}>
-        <Thumbnail template={template} data={demoData} />
+        <Thumbnail template={template} data={demoFor(template)} />
         <span className="badge">{tr(template.tier === 'free' ? 'Free' : 'Paid')}</span>
       </div>
       <span className="tile-name">

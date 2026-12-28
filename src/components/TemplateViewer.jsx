@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import Preview from './Preview.jsx';
-import { demoData } from '../core/demo.js';
+import { demoFor } from '../core/demo.js';
 import { useT } from './i18n.jsx';
 
 const LABELS = [
@@ -56,7 +56,7 @@ export default function TemplateViewer({ template, onClose }) {
           {includes(template.fields).map((label) => <li key={label}>{tr(label)}</li>)}
         </ul>
         <div className="viewer-page">
-          <Preview template={template} data={demoData} />
+          <Preview template={template} data={demoFor(template)} />
         </div>
       </div>
     </dialog>

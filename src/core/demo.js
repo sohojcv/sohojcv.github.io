@@ -15,3 +15,8 @@ export const demoData = {
     { name: 'Second Reference', role: 'Director, Sample Ltd', email: 'second@example.com', phone: '+880 1XXX-XXXXXX' },
   ],
 };
+
+// A design may bring its own made-up content (meta.sample) for cards and "View".
+export const demoFor = (template) => (template.sample
+  ? { ...demoData, ...template.sample, basics: { ...demoData.basics, ...template.sample.basics } }
+  : demoData);

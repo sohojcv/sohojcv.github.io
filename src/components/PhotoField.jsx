@@ -1,7 +1,7 @@
 import { useT } from './i18n.jsx';
 const MAX = 400; // px, keeps the saved CV small
 
-export default function PhotoField({ value, onChange }) {
+export default function PhotoField({ value, onChange, label = 'Photo (optional)', removeLabel = 'Remove photo', type = 'image/jpeg' }) {
   const tr = useT();
   async function pick(event) {
     const input = event.target;
@@ -14,10 +14,12 @@ export default function PhotoField({ value, onChange }) {
       canvas.width = Math.round(image.width * scale);
       canvas.height = Math.round(image.height * scale);
       const context = canvas.getContext('2d');
-      context.fillStyle = '#fff';
-      context.fillRect(0, 0, canvas.width, canvas.height);
+      if (type === 'image/jpeg') { // PNG keeps a logo's transparent background
+        context.fillStyle = '#fff';
+        context.fillRect(0, 0, canvas.width, canvas.height);
+      }
       context.drawImage(image, 0, 0, canvas.width, canvas.height);
-      onChange(canvas.toDataURL('image/jpeg', 0.85));
+      onChange(canvas.toDataURL(type, 0.85));
     } catch {
       alert(tr('Could not read this image'));
     }
@@ -26,12 +28,12 @@ export default function PhotoField({ value, onChange }) {
 
   return (
     <div className="field">
-      <span>{tr('Photo (optional)')}</span>
+      <span>{tr(label)}</span>
       <input type="file" accept="image/*" onChange={pick} />
       {value && (
         <div className="actions">
           <img src={value} alt="" width="64" />
-          <button type="button" onClick={() => onChange('')}>{tr('Remove photo')}</button>
+          <button type="button" onClick={() => onChange('')}>{tr(removeLabel)}</button>
         </div>
       )}
     </div>

@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import Thumbnail from '../components/Thumbnail.jsx';
-import { demoData } from '../core/demo.js';
+import { demoData, demoFor } from '../core/demo.js';
 import { process, services } from '../core/services.js';
 import { templates } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
@@ -17,7 +17,7 @@ export default function Services() {
   const design = templates[templates.length - 1];
 
   const features = [
-    [cv, design && <div className="visual-page"><Thumbnail template={design} data={demoData} /></div>],
+    [cv, design && <div className="visual-page"><Thumbnail template={design} data={demoFor(design)} /></div>],
     [letter, (
       <div className="visual-letter" lang="en">
         <strong>Dear Hiring Manager,</strong>

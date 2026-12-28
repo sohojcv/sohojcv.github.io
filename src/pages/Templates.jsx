@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import TemplateCard from '../components/TemplateCard.jsx';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
-import { demoData } from '../core/demo.js';
+import { demoFor } from '../core/demo.js';
 import { useT } from '../components/i18n.jsx';
 import { templates } from '../templates/registry.js';
 
@@ -51,7 +51,7 @@ export default function Templates() {
         </ul>
       </div>
       <div className="fan" aria-hidden="true">
-        {fan.map((t) => <Thumbnail key={t.id} template={t} data={demoData} />)}
+        {fan.map((t) => <Thumbnail key={t.id} template={t} data={demoFor(t)} />)}
       </div>
     </section>
     <div className="wrap templates-page">

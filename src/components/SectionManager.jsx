@@ -6,7 +6,7 @@ import { columnsFor } from '../core/layout.js';
 const NAMES = {
   summary: 'Summary', experience: 'Experience', internships: 'Internships', volunteer: 'Volunteer Experience',
   education: 'Education', certifications: 'Certifications', trainings: 'Training', workshops: 'Workshops',
-  awards: 'Awards', skills: 'Skills', software: 'Software', languages: 'Languages', projects: 'Projects',
+  awards: 'Awards', skills: 'Skills', software: 'Software', languages: 'Languages', projects: 'Projects', brands: 'Brands',
   hobbies: 'Hobbies', references: 'References', personal: 'Personal information', declaration: 'Declaration',
 };
 
