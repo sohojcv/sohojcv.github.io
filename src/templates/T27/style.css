@@ -47,4 +47,6 @@
   .t27 .t27-head, .t27 li { break-inside: avoid; }
   .t27 .t27-body { min-height: 265mm; gap: 6mm; padding: 0 2mm; }
   .t27 header, .t27 .t27-item:not(:has(li)) { break-inside: avoid; }
+  .t27 .t27-photo { height: 48mm; }
+  .t27 aside .t27-list .t27-item + .t27-item { margin-top: .8mm; }
 }
