@@ -534,7 +534,7 @@ export const bn = {
   'A large name, a blue side column and an experience timeline.': 'বড় নাম, নীল পাশের কলাম ও অভিজ্ঞতার timeline।',
   'A grey side column and a shaded band for your name and contacts.': 'ধূসর পাশের কলাম, নাম ও যোগাযোগের জন্য আলাদা অংশ।',
   'Dates and companies on the left of a timeline, details on the right.': 'timeline-এর বামে তারিখ ও company, ডানে বিস্তারিত।',
-  'Navy headings and two column skills in one clean page flow.': 'নেভি শিরোনাম ও দুই কলামে skill, গোছানো লেআউট।',
-  'Teal rules with a tinted box for your key achievements.': 'টিল রঙের লাইন ও প্রধান অর্জনের জন্য আলাদা বক্স।',
-  'A traditional serif CV with a small photo and ruled headings.': 'ছোট ছবি ও লাইন দেওয়া শিরোনামে ঐতিহ্যবাহী CV।',
+  'Section names in a side column with clean navy lines.': 'নেভি লাইন আর পাশের কলামে section-এর নাম।',
+  'A teal header, bar headings and boxed achievements.': 'টিল হেডার, বার শিরোনাম ও বক্সে প্রধান অর্জন।',
+  'A centred serif CV with headings between two rules.': 'মাঝখানে সাজানো serif CV, দুই লাইনের মাঝে শিরোনাম।',
 };

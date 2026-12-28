@@ -7,7 +7,7 @@ import { extraFields } from '../../core/fields.js';
 export const meta = { id: 'T25', name: 'Teal Highlights', tier: 'free',
   regions: ['US', 'EU'], // country formats this design suits
   category: 'Modern',
-  description: 'Teal rules with a tinted box for your key achievements.',
+  description: 'A teal header, bar headings and boxed achievements.',
   // Only what the original design has.
   columns: 1,
   // Section order of the design, one list per column.

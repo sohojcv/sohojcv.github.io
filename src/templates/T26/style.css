@@ -23,6 +23,15 @@
 .t26 .t26-inline .t26-item { margin: 0; }
 .t26 .t26-inline .t26-item:not(:last-child)::after { content: '•'; margin: 0 2.5mm; }
 .t26 .t26-photo { flex: none; width: 30mm; height: 35mm; object-fit: cover; }
+.t26 header { flex-direction: column-reverse; gap: 3mm; text-align: center; }
+.t26 header > div { flex: none; width: 100%; }
+.t26 h1 { font-size: 24pt; font-variant: small-caps; letter-spacing: .06em; }
+.t26 .t26-title { font-style: italic; font-weight: 400; }
+.t26 .t26-photo { width: 28mm; height: 28mm; border-radius: 50%; }
+.t26 h2 { padding: .8mm 0; border-top: .3mm solid #222; border-bottom: .3mm solid #222; color: #111; text-align: center; letter-spacing: .14em; }
+.t26 .t26-cols .t26-items { grid-template-columns: 1fr 1fr 1fr; }
+.t26 .t26-date { font-style: italic; }
+.t26 .t26-inline .t26-items { justify-content: center; }
 
 @media print {
   .t26 { display: block; width: auto; min-height: 0; margin: 0; }

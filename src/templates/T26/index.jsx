@@ -7,7 +7,7 @@ import { extraFields } from '../../core/fields.js';
 export const meta = { id: 'T26', name: 'Classic Serif', tier: 'free',
   regions: ['US', 'ME'], // country formats this design suits
   category: 'Corporate',
-  description: 'A traditional serif CV with a small photo and ruled headings.',
+  description: 'A centred serif CV with headings between two rules.',
   // Only what the original design has.
   columns: 1,
   // Section order of the design, one list per column.

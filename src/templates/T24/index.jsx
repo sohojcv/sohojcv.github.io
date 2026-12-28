@@ -7,7 +7,7 @@ import { extraFields } from '../../core/fields.js';
 export const meta = { id: 'T24', name: 'Navy ATS', tier: 'free',
   regions: ['US', 'ME'], // country formats this design suits
   category: 'Professional',
-  description: 'Navy headings and two column skills in one clean page flow.',
+  description: 'Section names in a side column with clean navy lines.',
   // Only what the original design has.
   columns: 1,
   // Section order of the design, one list per column.
