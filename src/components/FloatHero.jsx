@@ -1,13 +1,12 @@
+import { Link } from 'react-router-dom';
 import { useT } from './i18n.jsx';
 
 // Centred hero of a career tool, with small drawings floating around the words.
 // Each item: { key, art | pill, side, x, y, size, turn, far, phone: [x, y] }.
-export default function FloatHero({ items, icon, badge, title, text, action, second, secondTarget, note }) {
+export default function FloatHero({ items, icon, badge, title, text, action, to, second, note }) {
   const tr = useT();
-  const go = (selector) => (event) => {
-    const tool = event.currentTarget.closest('.tool-hero').nextElementSibling;
-    (selector ? tool.querySelector(selector) : tool).scrollIntoView({ behavior: 'smooth', block: selector ? 'center' : 'start' });
-  };
+  // The second button scrolls to what comes after the hero.
+  const scroll = (event) => event.currentTarget.closest('.tool-hero').nextElementSibling.scrollIntoView({ behavior: 'smooth' });
   return (
     <div className="tool-hero screen-only">
       <section className="hero float-hero">
@@ -29,8 +28,8 @@ export default function FloatHero({ items, icon, badge, title, text, action, sec
           <h1>{tr(title)}</h1>
           <p>{tr(text)}</p>
           <div className="hero-actions">
-            <button type="button" className="btn btn-primary" onClick={go()}>{tr(action)}</button>
-            <button type="button" className="btn" onClick={go(secondTarget)}>{tr(second)}</button>
+            <Link className="btn btn-primary" to={to}>{tr(action)}</Link>
+            <button type="button" className="btn" onClick={scroll}>{tr(second)}</button>
           </div>
           <small>{tr(note)}</small>
         </div>

@@ -4,6 +4,7 @@ import Footer from './components/Footer.jsx';
 import Header from './components/Header.jsx';
 import About from './pages/About.jsx';
 import AtsTool from './pages/AtsTool.jsx';
+import BannerEditor from './pages/BannerEditor.jsx';
 import BannerTool from './pages/BannerTool.jsx';
 import Contact from './pages/Contact.jsx';
 import CoverLetterTool from './pages/CoverLetterTool.jsx';
@@ -58,6 +59,7 @@ export default function App() {
             <Route path="/tools/summary" element={<SummaryTool />} />
             <Route path="/tools/cover-letter" element={<CoverLetterTool />} />
             <Route path="/tools/banner" element={<BannerTool />} />
+            <Route path="/tools/banner/edit" element={<BannerEditor />} />
             <Route path="*" element={<Gallery />} />
           </Routes>
         </div>
