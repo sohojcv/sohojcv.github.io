@@ -1,0 +1,32 @@
+/* About, Contact and My CVs in the home page's look. */
+.look { --g: #075c43; --ink2: #162e27; --soft: #4f645b; --edge: #dfe9e2; color: var(--ink2); background: #fff; margin-top: calc(-1 * var(--header) - 10px); display: flow-root; }
+.look h1, .look h2, .look h3 { font-family: 'Inter Variable', system-ui, 'Noto Sans Bengali', sans-serif; font-weight: 800; letter-spacing: -.035em; color: var(--ink2); }
+:lang(bn) .look h1, :lang(bn) .look h2, :lang(bn) .look h3 { letter-spacing: 0; line-height: 1.35; }
+.look-top { padding: calc(var(--header) + 48px) 0 56px; background: radial-gradient(circle at 78% 20%, #e3f3dc, transparent 46%), linear-gradient(120deg, #fbfbf4, #eef7ee); border-bottom: 1px solid var(--edge); }
+.look .btn { border-radius: 999px; box-shadow: none; }
+.look .btn-primary { background: var(--g); border-color: var(--g); }
+
+.look-about { text-align: center; }
+.look-about > div { max-width: 720px; margin: 0 auto; padding: 0 20px; }
+.look-about img { display: block; margin: 0 auto 8px; }
+.look-about h1 { margin: 0 0 20px; font-size: clamp(38px, 5.6vw, 70px); line-height: 1.07; }
+.look-about p { margin: 0 0 16px; font-size: 17px; line-height: 1.7; color: var(--soft); }
+
+.look .wrap.contact { padding-top: 0; padding-bottom: 0; }
+.look .contact h1 { margin: 18px 0 14px; font-size: clamp(34px, 4.2vw, 52px); line-height: 1.1; }
+.look .contact > section > .muted { font-size: 17px; line-height: 1.7; }
+.look .pill { display: inline-block; padding: 8px 16px; font-weight: 700; color: var(--g); background: #eff7df; border-color: #d8e9bd; }
+.look .info-card { border-color: var(--edge); border-radius: 22px; box-shadow: 0 10px 24px #0a2b210d; }
+.look .info-card:hover { box-shadow: 0 18px 30px #0a2b211a; }
+.look .info-card .icon { background: #e6f1e1; box-shadow: none; color: var(--g); }
+.look .privacy-note { border-radius: 16px; }
+.look .contact-form { border-color: var(--edge); border-radius: 28px; box-shadow: 0 18px 40px #0a2b2112; }
+.look .contact-form h2 { font-size: 28px; }
+.look .contact-form input, .look .contact-form textarea { border-radius: 14px; }
+.look .contact-form .btn-wide { min-height: 50px; }
+
+.my-cvs { min-height: 70vh; border-bottom: 0; }
+.my-cvs .page-head h1 { font-size: clamp(34px, 4.2vw, 52px); }
+.my-cvs .empty { padding: 40px 20px; border: 1px solid var(--edge); border-radius: 28px; box-shadow: 0 18px 40px #0a2b2112; }
+.my-cvs .empty img { display: block; margin: 0 auto 8px; }
+.my-cvs .list .tile { border-color: var(--edge); border-radius: 22px; box-shadow: 0 10px 24px #0a2b210d; }

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { tools } from '../core/tools.js';
+import { newLook } from '../core/look.js';
 import HomeLink from './HomeLink.jsx';
 import { LanguageSwitch, useT } from './i18n.jsx';
 
@@ -31,7 +32,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`topbar${pathname === '/' || pathname.startsWith('/tools/banner') ? ' home-bar' : ''}`}>
+    <header className={`topbar${newLook(pathname) ? ' home-bar' : ''}`}>
       <HomeLink onClick={close} />
       <button type="button" className="burger" aria-label={tr('Menu')} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
         <span />

@@ -7,6 +7,8 @@ import { normalizeData } from '../core/schema.js';
 import { deleteCV, duplicateCV, importJSON, listCVs, renameCV } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
+import empty from '../assets/home/builder.svg';
+import '../look.css';
 
 export default function MyCVs() {
   const tr = useT();
@@ -62,6 +64,8 @@ export default function MyCVs() {
   }
 
   return (
+    <div className="look">
+    <div className="look-top my-cvs">
     <div className="wrap">
       <div className="page-head">
         <h1>{tr('My CVs')}</h1>
@@ -77,6 +81,7 @@ export default function MyCVs() {
       {error && <p role="alert">{tr(error)}</p>}
       {cvs === null ? <Loading /> : cvs.length === 0 ? (
         <div className="empty">
+          <img src={empty} alt="" width="190" height="121" />
           <p>{tr('No saved CVs yet. Create one, or import a JSON backup.')}</p>
           <Link className="btn btn-primary" to="/">{tr('Choose a template')}</Link>
         </div>
@@ -104,6 +109,8 @@ export default function MyCVs() {
           })}
         </ul>
       )}
+    </div>
+    </div>
     </div>
   );
 }

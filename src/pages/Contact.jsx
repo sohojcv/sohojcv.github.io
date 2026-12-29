@@ -6,6 +6,9 @@ import Field from '../components/Field.jsx';
 import { CONTACT_EMAIL, FACEBOOK_URL } from '../core/config.js';
 import { canSendMessage, sendMessage } from '../services/contact.js';
 import { useT } from '../components/i18n.jsx';
+import short from '../assets/home/short.svg';
+import '../home.css';
+import '../look.css';
 
 // Stricter than the browser check, which accepts addresses like a@b.
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -72,7 +75,8 @@ export default function Contact() {
   }
 
   return (
-    <>
+    <div className="look">
+      <div className="look-top">
       <div className="wrap contact">
         <section>
           <span className="pill">{tr('Support and feedback')}</span>
@@ -107,7 +111,13 @@ export default function Contact() {
           <p role="status">{ready === false ? tr('The email form is not set up yet.') : status.domain ? tr(status.text, { domain: status.domain }) : tr(status)}</p>
         </form>
       </div>
-      <Faq />
-    </>
+      </div>
+      <div className="h-section h-mint h-faq">
+        <div className="h-wrap">
+          <Faq />
+          <img src={short} alt="" width="192" height="123" loading="lazy" />
+        </div>
+      </div>
+    </div>
   );
 }

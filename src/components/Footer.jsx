@@ -2,6 +2,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from './i18n.jsx';
+import { newLook } from '../core/look.js';
 import HomeLink from './HomeLink.jsx';
 
 const Column = ({ title, links }) => (
@@ -17,7 +18,7 @@ export default function Footer() {
   const tr = useT();
   const { pathname } = useLocation();
   return (
-    <footer className={`footer${pathname === '/' || pathname.startsWith('/tools/banner') ? ' home-foot' : ''}`}>
+    <footer className={`footer${newLook(pathname) ? ' home-foot' : ''}`}>
       <div className="footer-top">
         <div>
           <HomeLink dark />
