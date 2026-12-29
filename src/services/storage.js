@@ -92,3 +92,24 @@ export async function importJSON(text) {
   const cv = checkCV(file);
   return saveCV({ ...createCV(cv.templateId, normalizeData(cv.data)), name: cv.name || '' });
 }
+
+// What was typed in the banner maker. The photo is only kept until the page is closed.
+const BANNER = 'cv-maker:banner';
+let bannerPhoto = null;
+
+export async function loadBannerDraft() {
+  try {
+    return { ...JSON.parse(localStorage.getItem(BANNER)), photo: bannerPhoto };
+  } catch {
+    return { photo: bannerPhoto };
+  }
+}
+
+export async function saveBannerDraft({ photo, ...draft }) {
+  bannerPhoto = photo;
+  try {
+    localStorage.setItem(BANNER, JSON.stringify(draft));
+  } catch {
+    // Storage is full or blocked: the page still works, the draft is just not kept.
+  }
+}

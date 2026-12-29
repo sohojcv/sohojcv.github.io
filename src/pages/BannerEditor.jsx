@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BANNER, designs, drawBanner, loadFonts } from '../core/banner.js';
+import { BANNER, designs, drawBanner, loadFonts, recolour } from '../core/banner.js';
+import { loadBannerDraft, saveBannerDraft } from '../services/storage.js';
 import { saveBlob } from '../core/image.js';
 import { useT } from '../components/i18n.jsx';
 
@@ -12,30 +13,69 @@ const groups = [
   ['Simple', designs.filter((d) => !d.motif)],
 ];
 
+const blank = { name: '', title: '', slogan: '', phone: '', email: '', skills: '', badge: '' };
+
 export default function BannerEditor() {
   const tr = useT();
   const canvas = useRef(null);
-  const [text, setText] = useState({ name: '', title: '', slogan: '', phone: '', email: '' });
-  const [params] = useSearchParams();
+  const [params, setParams] = useSearchParams();
+  const [text, setText] = useState(blank);
   const [designId, setDesignId] = useState(() => (designs.find((d) => d.id === params.get('design')) || designs[0]).id);
+  const [colours, setColours] = useState({ background: '', accent: '' });
   const [photo, setPhoto] = useState(null);
   const [mark, setMark] = useState(true);
   const [error, setError] = useState('');
-  const design = designs.find((d) => d.id === designId);
-  const empty = !Object.values(text).some((v) => v.trim()) && !photo;
+  const [ready, setReady] = useState(false);
+  const base = designs.find((d) => d.id === designId);
+  const design = recolour(base, colours);
+  const empty = !Object.values({ ...text, badge: '' }).some((v) => v.trim()) && !photo;
+
+  // Bring back what was typed before.
+  useEffect(() => {
+    let stale = false;
+    loadBannerDraft().then((draft) => {
+      if (stale) return;
+      setText({ ...blank, ...draft.text });
+      setColours((own) => ({ ...own, ...draft.colours }));
+      setPhoto(draft.photo);
+      setMark(draft.mark ?? true);
+      setReady(true);
+    });
+    return () => { stale = true; };
+  }, []);
+
+  useEffect(() => {
+    if (ready) saveBannerDraft({ text, colours, photo, mark });
+  }, [ready, text, colours, photo, mark]);
 
   useEffect(() => {
     let stale = false;
-    const shown = empty ? sample : text;
-    loadFonts(Object.values(shown).join('')).finally(() => {
-      if (!stale) drawBanner(canvas.current, { ...shown, design, photo, mark });
+    const skills = text.skills.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 4);
+    const shown = { ...(empty ? sample : text), skills, badge: text.badge };
+    loadFonts(Object.values(text).join('') + Object.values(sample).join('')).finally(() => {
+      if (!stale) drawBanner(canvas.current, { ...shown, design: recolour(base, colours), photo, mark });
     });
     return () => { stale = true; };
-  }, [text, design, photo, mark, empty]);
+  }, [text, base, colours, photo, mark, empty]);
+
+  function choose(id) {
+    setDesignId(id);
+    // A new design starts with its own colours.
+    setColours({ background: '', accent: '' });
+    setParams({ design: id }, { replace: true });
+  }
+
+  function clear() {
+    setText(blank);
+    setColours({ background: '', accent: '' });
+    setPhoto(null);
+    setMark(true);
+  }
 
   async function pick(event) {
     const file = event.target.files[0];
     if (!file) return;
+    event.target.value = '';
     try {
       setPhoto(await createImageBitmap(file));
       setError('');
@@ -68,7 +108,7 @@ export default function BannerEditor() {
             <h3>{tr(label)}</h3>
             <div className="filters" role="group" aria-label={tr(label)}>
               {list.map((d) => (
-                <button key={d.id} type="button" className={`btn${d.id === designId ? ' btn-primary' : ''}`} aria-pressed={d.id === designId} onClick={() => setDesignId(d.id)}>
+                <button key={d.id} type="button" className={`btn${d.id === designId ? ' btn-primary' : ''}`} aria-pressed={d.id === designId} onClick={() => choose(d.id)}>
                   <i style={{ background: `linear-gradient(120deg, ${d.bg[0]}, ${d.bg[2]})` }} aria-hidden="true" />{tr(d.name)}
                 </button>
               ))}
@@ -78,6 +118,24 @@ export default function BannerEditor() {
         {field('name', 'Name', 40)}
         {field('title', 'Job title', 90)}
         {field('slogan', 'Slogan', 100)}
+        {field('skills', 'Skills (up to 4, separated by commas)', 80)}
+        <label className="field">
+          <span>{tr('Status label')}</span>
+          <select value={text.badge} onChange={(e) => setText({ ...text, badge: e.target.value })}>
+            <option value="">{tr('None')}</option>
+            <option value="Open to work">{tr('Open to work')}</option>
+            <option value="We are hiring">{tr('We are hiring')}</option>
+          </select>
+        </label>
+        <div className="banner-colours">
+          {[['background', 'Background colour', design.bg[1]], ['accent', 'Accent colour', design.accent]].map(([key, label, value]) => (
+            <label key={key}>
+              <input type="color" value={value} onChange={(e) => setColours({ ...colours, [key]: e.target.value })} />
+              {tr(label)}
+            </label>
+          ))}
+          {(colours.background || colours.accent) && <button type="button" className="btn" onClick={() => setColours({ background: '', accent: '' })}>{tr('Reset colours')}</button>}
+        </div>
         {field('phone', 'Phone (optional)', 25, 'tel')}
         {field('email', 'Email (optional)', 50, 'email')}
         <p className="muted">{tr('Everyone who opens your profile can see the text on your banner.')}</p>
@@ -92,6 +150,8 @@ export default function BannerEditor() {
           {tr('Show a small "Made with SohojCV" in the corner')}
         </label>
         <button type="button" className="btn btn-accent" disabled={empty} onClick={download}>{tr('Download PNG')}</button>
+        <button type="button" className="btn" onClick={clear}>{tr('Clear all')}</button>
+        <p className="muted">{tr('What you type stays in this browser, so it is here next time.')}</p>
         <p className="muted">{BANNER.width} × {BANNER.height} px</p>
       </div>
     </div>

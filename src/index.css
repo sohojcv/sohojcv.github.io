@@ -650,3 +650,7 @@ p { line-height: 1.6; }
 .banner-cta { margin: 28px 0 0; text-align: center; }
 .banner-tool h1 { margin: 10px 0 18px; font-size: var(--t-h1); }
 .banner-gallery { scroll-margin-top: var(--header); }
+
+.banner-colours { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; margin: 4px 0 14px; }
+.banner-colours label { display: flex; align-items: center; gap: 8px; }
+.banner-colours input { width: 48px; height: 44px; padding: 2px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); cursor: pointer; }

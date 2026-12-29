@@ -10,6 +10,7 @@ export default function Privacy() {
       <h2>{tr('Your CV data')}</h2>
       <p>{tr('Everything you type, including your photo, is saved only in this browser on your device. It is not uploaded to us, and we cannot see it.')}</p>
       <p>{tr('Clearing your browser data deletes your saved CVs. Use Export JSON to keep a backup. Anyone who uses the same browser can open them, so remove your CVs on a shared computer.')}</p>
+      <p>{tr('The banner maker also keeps what you type in this browser. The Clear all button removes it.')}</p>
       <p>{tr('Your language choice is also saved in this browser.')}</p>
       <h2>{tr('Contact form')}</h2>
       <p>{tr('If you send a message, your name, email and message go to our email through Web3Forms, an outside service. We use them only to reply to you.')}</p>

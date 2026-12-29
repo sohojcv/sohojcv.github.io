@@ -43,6 +43,75 @@ function wrap(context, text, width) {
   return lines.filter(Boolean);
 }
 
+const isLight = (hex) => {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
+  return r * 0.299 + g * 0.587 + b * 0.114 > 150;
+};
+
+// Lighter (amount > 0) or darker (amount < 0).
+const shade = (hex, amount) => `#${[1, 3, 5].map((i) => {
+  const v = parseInt(hex.slice(i, i + 2), 16);
+  return Math.round(amount > 0 ? v + (255 - v) * amount : v * (1 + amount)).toString(16).padStart(2, '0');
+}).join('')}`;
+
+// A design with the person's own colours.
+export function recolour(design, { background, accent }) {
+  const own = { ...design };
+  if (background) {
+    const light = isLight(background);
+    own.bg = light ? [shade(background, 0.3), background, shade(background, -0.08)] : [shade(background, -0.3), background, shade(background, 0.12)];
+    own.ink = light ? '#13231e' : '#ffffff';
+    own.sub = light ? '#3f4f49' : '#dbe7e2';
+    own.line = light ? '#3d5a80' : '#a9c8ee';
+  }
+  if (accent) own.accent = accent;
+  return own;
+}
+
+// Small rounded labels in one centred row. Returns the block that draws them.
+function pills(c, labels, width, { size, fill, stroke, color, dot }) {
+  const font = (px) => `700 ${px}px ${BODY}`;
+  let px = size;
+  let widths;
+  let total;
+  for (; ; px -= 1) {
+    c.font = font(px);
+    widths = labels.map((label) => c.measureText(label).width + px * 1.7 + (dot ? px : 0));
+    total = widths.reduce((sum, w) => sum + w, 0) + (labels.length - 1) * 12;
+    if (total <= width || px <= 12) break;
+  }
+  const h = px * 1.9;
+  return {
+    h,
+    draw(center, y) {
+      let x = center - total / 2;
+      c.font = font(px);
+      labels.forEach((label, i) => {
+        c.beginPath();
+        c.roundRect(x, y, widths[i], h, h / 2);
+        if (fill) {
+          c.fillStyle = fill;
+          c.fill();
+        }
+        if (stroke) {
+          c.strokeStyle = stroke;
+          c.lineWidth = 2.5;
+          c.stroke();
+        }
+        if (dot) {
+          c.fillStyle = dot;
+          c.beginPath();
+          c.arc(x + px * 1.05, y + h / 2, px * 0.3, 0, Math.PI * 2);
+          c.fill();
+        }
+        c.fillStyle = color;
+        c.fillText(label, x + widths[i] / 2 + (dot ? px * 0.45 : 0), y + h / 2 + 1);
+        x += widths[i] + 12;
+      });
+    },
+  };
+}
+
 // The largest size at which the text fits in `max` lines.
 function fitText(context, text, { font, size, min, width, max }) {
   for (let px = size; ; px -= 2) {
@@ -53,7 +122,7 @@ function fitText(context, text, { font, size, min, width, max }) {
   }
 }
 
-export function drawBanner(canvas, { design, name, title, slogan, phone, email, photo, mark }) {
+export function drawBanner(canvas, { design, name, title, slogan, phone, email, photo, mark, skills = [], badge }) {
   const { width, height } = BANNER;
   canvas.width = width;
   canvas.height = height;
@@ -124,26 +193,42 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   const contact = [phone, email].map((v) => v?.trim()).filter(Boolean).join('   •   ');
   if (contact) blocks.push({ ...fitText(c, contact, { font: (p) => `600 ${p}px ${BODY}`, size: 24, min: 16, width: area, max: 1 }), font: (p) => `600 ${p}px ${BODY}`, color: ink });
 
-  const gap = contact ? 12 : 18;
-  const rule = 30;
-  const total = blocks.reduce((sum, b, i) => sum + b.lines.length * b.px * 1.3 + (i ? gap : 0) + (b.rule && i ? rule : 0), 0);
-  let y = (height - total) / 2;
   c.textAlign = 'center';
   c.textBaseline = 'middle';
-  blocks.forEach((b, i) => {
+  const rows = blocks.map((block) => ({
+    h: block.lines.length * block.px * 1.3,
+    rule: block.rule,
+    draw(x, top) {
+      c.font = block.font(block.px);
+      c.fillStyle = block.color;
+      block.lines.forEach((line, i) => c.fillText(line, x, top + block.px * (0.65 + i * 1.3)));
+    },
+  }));
+  // Skills go above the contact line; the status label goes above everything.
+  if (skills.length) rows.splice(rows.length - (contact ? 1 : 0), 0, pills(c, skills, area, { size: 22, stroke: accent, color: ink }));
+  if (badge) rows.unshift(pills(c, [badge], area, { size: 20, fill: '#ffffff', color: '#13231e', dot: '#1f9d62' }));
+
+  const gap = contact || skills.length || badge ? 12 : 18;
+  const rule = 30;
+  const total = rows.reduce((sum, row, i) => sum + row.h + (i ? gap : 0) + (row.rule && i ? rule : 0), 0);
+  // A full banner is scaled down, so nothing is cut off.
+  const scale = Math.min(1, (height - 28) / total);
+  c.save();
+  c.translate(center, height / 2);
+  c.scale(scale, scale);
+  c.translate(-center, -height / 2);
+  let y = (height - total) / 2;
+  rows.forEach((row, i) => {
     if (i) y += gap;
-    if (b.rule && i) {
+    if (row.rule && i) {
       c.fillStyle = accent;
       c.fillRect(center - 60, y + 4, 120, 6);
       y += rule;
     }
-    c.font = b.font(b.px);
-    c.fillStyle = b.color;
-    for (const line of b.lines) {
-      c.fillText(line, center, y + b.px * 0.65);
-      y += b.px * 1.3;
-    }
+    row.draw(center, y);
+    y += row.h;
   });
+  c.restore();
 
   if (mark) {
     c.globalAlpha = 0.6;
