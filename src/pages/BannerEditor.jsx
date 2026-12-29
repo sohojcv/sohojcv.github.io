@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { BANNER, designs, drawBanner, loadFonts, recolour } from '../core/banner.js';
+import { BANNER, designs, recolour } from '../core/banner.js';
 import { loadBannerDraft, saveBannerDraft } from '../services/storage.js';
+import BannerCanvas from '../components/BannerCanvas.jsx';
 import { saveBlob } from '../core/image.js';
 import { useT } from '../components/i18n.jsx';
 
@@ -26,6 +27,7 @@ export default function BannerEditor() {
   const [mark, setMark] = useState(true);
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
+  const [moves, setMoves] = useState({});
   const base = designs.find((d) => d.id === designId);
   const design = recolour(base, colours);
   const empty = !Object.values({ ...text, badge: '' }).some((v) => v.trim()) && !photo;
@@ -39,23 +41,19 @@ export default function BannerEditor() {
       setColours((own) => ({ ...own, ...draft.colours }));
       setPhoto(draft.photo);
       setMark(draft.mark ?? true);
+      setMoves(draft.moves || {});
       setReady(true);
     });
     return () => { stale = true; };
   }, []);
 
   useEffect(() => {
-    if (ready) saveBannerDraft({ text, colours, photo, mark });
-  }, [ready, text, colours, photo, mark]);
+    if (ready) saveBannerDraft({ text, colours, photo, mark, moves });
+  }, [ready, text, colours, photo, mark, moves]);
 
-  useEffect(() => {
-    let stale = false;
-    const skills = text.skills.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 4);
-    const shown = { ...(empty ? sample : text), skills, badge: text.badge };
-    loadFonts(Object.values(text).join('') + Object.values(sample).join('')).finally(() => {
-      if (!stale) drawBanner(canvas.current, { ...shown, design: recolour(base, colours), photo, mark });
-    });
-    return () => { stale = true; };
+  const banner = useMemo(() => {
+    const skills = text.skills.split(',').map((v) => v.trim()).filter(Boolean).slice(0, 4);
+    return { ...(empty ? sample : text), skills, badge: text.badge, design: recolour(base, colours), photo, mark };
   }, [text, base, colours, photo, mark, empty]);
 
   function choose(id) {
@@ -70,6 +68,7 @@ export default function BannerEditor() {
     setColours({ background: '', accent: '' });
     setPhoto(null);
     setMark(true);
+    setMoves({});
   }
 
   async function pick(event) {
@@ -98,10 +97,12 @@ export default function BannerEditor() {
       <Link to="/tools/banner">← {tr('All designs')}</Link>
       <h1>{tr('Customize your banner')}</h1>
       <div className="banner-preview">
-        <canvas ref={canvas} width={BANNER.width} height={BANNER.height} role="img" aria-label={tr('Banner preview')} />
+        <BannerCanvas canvas={canvas} banner={banner} moves={moves} onMove={setMoves} />
         <span aria-hidden="true">{tr('Profile photo')}</span>
       </div>
       <p className="muted">{tr('The dashed circle shows where LinkedIn puts your profile photo. It is not part of the download.')}</p>
+      <p className="muted">{tr('Drag the text, photo or drawing to move it.')}</p>
+      {Object.keys(moves).length > 0 && <button type="button" className="btn" onClick={() => setMoves({})}>{tr('Reset positions')}</button>}
       <div className="card">
         {groups.map(([label, list]) => (
           <div key={label} className="design-group">

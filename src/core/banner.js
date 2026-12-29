@@ -83,6 +83,7 @@ function pills(c, labels, width, { size, fill, stroke, color, dot }) {
   const h = px * 1.9;
   return {
     h,
+    w: total,
     draw(center, y) {
       let x = center - total / 2;
       c.font = font(px);
@@ -122,7 +123,7 @@ function fitText(context, text, { font, size, min, width, max }) {
   }
 }
 
-export function drawBanner(canvas, { design, name, title, slogan, phone, email, photo, mark, skills = [], badge }) {
+export function drawBanner(canvas, { design, name, title, slogan, phone, email, photo, mark, skills = [], badge, moves = {} }) {
   const { width, height } = BANNER;
   canvas.width = width;
   canvas.height = height;
@@ -147,16 +148,23 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   // LinkedIn's profile photo covers the bottom left, so text starts to the right of it.
   const left = 440;
   let right = width - 90;
+  // Where each part ended up, so it can be dragged. `moves` shifts a part from its usual place.
+  const boxes = {};
+  const move = (key) => moves[key] || [0, 0];
+
   // The drawing sits on the right. With a photo there, it moves to the top left.
   if (design.motif) {
     c.save();
-    if (photo) {
-      c.translate(56, 18);
-      c.scale(0.62, 0.62);
-    } else {
-      c.translate(width - 390, 28);
-      right = width - 420;
-    }
+    const [dx, dy] = move('art');
+    const size = photo ? 0.62 : 1;
+    // Its usual place changes when a photo is added, so a moved drawing is kept on the banner.
+    const keep = (value, span, limit) => Math.min(Math.max(value, -span / 2), limit - span / 2);
+    const x = keep((photo ? 56 : width - 390) + dx, 360 * size, width);
+    const y = keep((photo ? 18 : 28) + dy, 340 * size, height);
+    if (!photo) right = width - 420;
+    c.translate(x, y);
+    c.scale(size, size);
+    boxes.art = [x, y, 360 * size, 340 * size];
     c.lineCap = 'round';
     c.lineJoin = 'round';
     motifs[design.motif](c, accent, design.line);
@@ -166,6 +174,11 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
     const r = 150;
     const cx = width - 90 - r;
     const cy = height / 2;
+    // The text area is worked out from the usual place, so moving the photo leaves the words alone.
+    right = cx - r - 60;
+    c.save();
+    c.translate(...move('photo'));
+    boxes.photo = [cx - r + move('photo')[0], cy - r + move('photo')[1], r * 2, r * 2];
     c.save();
     c.beginPath();
     c.arc(cx, cy, r, 0, Math.PI * 2);
@@ -180,7 +193,7 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
     c.beginPath();
     c.arc(cx, cy, r + 4, 0, Math.PI * 2);
     c.stroke();
-    right = cx - r - 60;
+    c.restore();
   }
 
   const area = right - left;
@@ -197,6 +210,7 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   c.textBaseline = 'middle';
   const rows = blocks.map((block) => ({
     h: block.lines.length * block.px * 1.3,
+    w: Math.max(...block.lines.map((line) => { c.font = block.font(block.px); return c.measureText(line).width; })),
     rule: block.rule,
     draw(x, top) {
       c.font = block.font(block.px);
@@ -213,7 +227,11 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   const total = rows.reduce((sum, row, i) => sum + row.h + (i ? gap : 0) + (row.rule && i ? rule : 0), 0);
   // A full banner is scaled down, so nothing is cut off.
   const scale = Math.min(1, (height - 28) / total);
+  const [tx, ty] = move('text');
+  const wide = Math.max(0, ...rows.map((row) => row.w)) * scale;
+  if (rows.length) boxes.text = [center - wide / 2 + tx, (height - total * scale) / 2 + ty, wide, total * scale];
   c.save();
+  c.translate(tx, ty);
   c.translate(center, height / 2);
   c.scale(scale, scale);
   c.translate(-center, -height / 2);
@@ -238,4 +256,5 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
     c.fillText('Made with SohojCV', width - 24, height - 22);
     c.globalAlpha = 1;
   }
+  return boxes;
 }
