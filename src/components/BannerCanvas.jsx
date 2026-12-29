@@ -14,21 +14,25 @@ function clamp(box, move, dx, dy) {
 }
 
 // The live preview. The words, the photo and the drawing can be dragged, or moved with the arrow keys.
-export default function BannerCanvas({ canvas, banner, moves, onMove }) {
+export default function BannerCanvas({ canvas, banner, moves, onMove, selected, onSelect, onDraw, safe }) {
   const tr = useT();
   const boxes = useRef({});
   const drag = useRef(null);
   const last = useRef('name');
   const [over, setOver] = useState(false);
+  const [drawn, setDrawn] = useState({});
 
   useEffect(() => {
     let stale = false;
     const words = [banner.name, banner.title, banner.slogan, ...(banner.skills || [])].join('');
     loadFonts(words).finally(() => {
-      if (!stale) boxes.current = drawBanner(canvas.current, { ...banner, moves });
+      if (stale) return;
+      boxes.current = drawBanner(canvas.current, { ...banner, moves });
+      setDrawn(boxes.current);
+      onDraw?.();
     });
     return () => { stale = true; };
-  }, [canvas, banner, moves]);
+  }, [canvas, banner, moves, onDraw]);
 
   // Pointer position in banner pixels.
   const at = (event) => {
@@ -48,6 +52,7 @@ export default function BannerCanvas({ canvas, banner, moves, onMove }) {
     const part = hit(point);
     if (!part) return;
     last.current = part;
+    onSelect?.(part);
     drag.current = { part, point, box: boxes.current[part], move: moves[part] || [0, 0] };
     canvas.current.setPointerCapture(event.pointerId);
   }
@@ -72,9 +77,24 @@ export default function BannerCanvas({ canvas, banner, moves, onMove }) {
     onMove({ ...moves, [last.current]: clamp(box, moves[last.current] || [0, 0], ...step) });
   }
 
+  // The outline of the chosen part and the safe area are shown over the canvas, never drawn on it.
+  const place = ([x, y, w, h]) => ({
+    left: `${(x / BANNER.width) * 100}%`, top: `${(y / BANNER.height) * 100}%`,
+    width: `${(w / BANNER.width) * 100}%`, height: `${(h / BANNER.height) * 100}%`,
+  });
+
   return (
-    <canvas ref={canvas} width={BANNER.width} height={BANNER.height} className={over ? 'over' : ''} tabIndex={0}
-      role="application" aria-label={tr('Banner preview')}
-      onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} />
+    <>
+      <canvas ref={canvas} width={BANNER.width} height={BANNER.height} className={over ? 'over' : ''} tabIndex={0}
+        role="application" aria-label={tr('Banner preview')}
+        onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key} />
+      {drawn[selected] && <span className="cs-picked" aria-hidden="true" style={place(drawn[selected])} />}
+      {safe && (
+        <>
+          <span className="cs-safe" aria-hidden="true" style={place([BANNER.width * 0.25, 24, BANNER.width * 0.71, BANNER.height - 48])} />
+          <span className="cs-face" aria-hidden="true">{tr('Profile photo')}</span>
+        </>
+      )}
+    </>
   );
 }

@@ -40,45 +40,37 @@ function shape(c, points, color) {
 }
 
 function network(c, a, b) {
-  const nodes = [[180, 170], [60, 70], [300, 55], [45, 250], [315, 235], [185, 305], [190, 30]];
-  for (const node of nodes.slice(1)) path(c, [nodes[0], [node[0], nodes[0][1]], node], b, 3);
-  nodes.forEach(([x, y], i) => {
-    dot(c, x, y, i ? 16 : 34, i ? b : a);
-    dot(c, x, y, i ? 7 : 14, '#ffffff');
-  });
-  for (const [x, y] of [[110, 120], [255, 290], [345, 140]]) box(c, x - 7, y - 7, 14, 14, 3, a);
+  const nodes = [[40, 80], [330, 52], [334, 280], [62, 300]];
+  path(c, nodes, b, 3, true);
+  for (const node of nodes) path(c, [node, [188, 172]], b, 3);
+  nodes.forEach(([x, y]) => dot(c, x, y, 13, a));
+  const shield = [[188, 92], [258, 120], [252, 205], [188, 256], [124, 205], [118, 120]];
+  shape(c, shield, '#2c3f86');
+  path(c, shield, a, 7, true);
+  path(c, [[154, 174], [180, 200], [226, 148]], '#ffffff', 11);
 }
 
 function code(c, a, b) {
-  box(c, 10, 40, 340, 250, 18, '#00000059');
-  box(c, 10, 40, 340, 250, 18, b, 3);
-  ['#ff6b6b', '#ffd166', '#06d6a0'].forEach((color, i) => dot(c, 40 + i * 28, 68, 8, color));
-  [[0, 90, a], [1, 180, b], [2, 130, '#ffd166'], [2, 80, b], [1, 200, a], [0, 60, b]].forEach(([indent, w, color], i) => {
-    box(c, 36 + indent * 34, 102 + i * 29, w, 11, 6, color);
-  });
-  path(c, [[250, 205], [222, 232], [250, 259]], a, 9);
-  path(c, [[294, 205], [322, 232], [294, 259]], a, 9);
+  box(c, 30, 55, 300, 235, 20, '#0000002e');
+  box(c, 30, 55, 300, 235, 20, a, 5);
+  path(c, [[30, 108], [330, 108]], a, 4);
+  [0, 1, 2].forEach((i) => dot(c, 60 + i * 24, 82, 6, a));
+  path(c, [[128, 160], [92, 198], [128, 236]], a, 11);
+  path(c, [[232, 160], [268, 198], [232, 236]], a, 11);
+  path(c, [[196, 150], [164, 246]], b, 11);
 }
 
-function marketing(c, a, b) {
-  [55, 80, 105, 135].forEach((h, i) => box(c, 45 + i * 70, 325 - h, 48, h, 8, i === 3 ? a : b));
-  shape(c, [[125, 62], [285, 10], [285, 165], [125, 115]], a);
-  box(c, 70, 62, 55, 53, 14, b);
-  box(c, 285, 6, 22, 163, 11, b);
-  path(c, [[135, 118], [160, 165]], b, 20);
-  for (const [y, dy] of [[45, -16], [88, 0], [131, 16]]) path(c, [[322, y], [352, y + dy]], a, 8);
-}
-
-function accounts(c, a, b) {
-  c.globalAlpha = 0.35;
-  for (let x = 20; x <= 340; x += 64) path(c, [[x, 40], [x, 300]], b, 2);
-  for (let y = 40; y <= 300; y += 52) path(c, [[20, y], [340, y]], b, 2);
+function growth(c, a, b) {
+  c.globalAlpha = 0.3;
+  for (let y = 70; y <= 310; y += 60) path(c, [[20, y], [345, y]], b, 2);
   c.globalAlpha = 1;
-  const points = [[20, 270], [84, 225], [148, 240], [212, 160], [276, 175], [330, 75]];
-  path(c, points, a, 8);
-  points.forEach(([x, y]) => dot(c, x, y, 9, a));
-  shape(c, [[345, 48], [346, 102], [305, 78]], a);
-  for (let i = 0; i < 3; i += 1) box(c, 40, 100 - i * 18, 70, 14, 7, i === 2 ? a : b);
+  [60, 95, 85, 145, 205].forEach((h, i) => {
+    c.globalAlpha = 0.4 + i * 0.15;
+    box(c, 45 + i * 60, 310 - h, 40, h, 6, a);
+  });
+  c.globalAlpha = 1;
+  path(c, [[25, 215], [115, 150], [180, 165], [325, 45]], a, 9);
+  path(c, [[275, 42], [328, 42], [328, 96]], a, 9);
 }
 
 function gear(c, x, y, r, teeth, color) {
@@ -166,4 +158,65 @@ function minimal(c, a, b) {
   for (let i = 0; i < 6; i += 1) path(c, [[60 + i * 44, 320], [180 + i * 44, 20]], i === 2 ? a : b, i === 2 ? 7 : 2);
 }
 
-export const motifs = { network, code, marketing, accounts, engineer, teacher, people, student, creative, minimal };
+function rings(c, a) {
+  c.save();
+  c.translate(200, 165);
+  c.rotate(-0.5);
+  c.strokeStyle = a;
+  c.lineWidth = 2.5;
+  for (let i = 1; i <= 9; i += 1) {
+    c.beginPath();
+    c.ellipse(0, 0, i * 16 + 14, i * 19 + 14, 0, 0, TAU);
+    c.stroke();
+  }
+  c.restore();
+  shape(c, [[200, 140], [208, 157], [225, 165], [208, 173], [200, 190], [192, 173], [175, 165], [192, 157]], a);
+}
+
+function waves(c, a, b) {
+  for (let i = 0; i < 9; i += 1) {
+    c.strokeStyle = i % 3 ? b : a;
+    c.lineWidth = 2.5;
+    c.beginPath();
+    c.moveTo(0, 340 - i * 22);
+    c.bezierCurveTo(120, 160 - i * 20, 220, 380 - i * 26, 390, 110 - i * 18);
+    c.stroke();
+  }
+}
+
+function arc(c, a, b) {
+  [[260, a, 9], [215, b, 3]].forEach(([r, color, width]) => {
+    c.strokeStyle = color;
+    c.lineWidth = width;
+    c.beginPath();
+    c.arc(390, 340, r, Math.PI, Math.PI * 1.5);
+    c.stroke();
+  });
+}
+
+function orbit(c, a, b) {
+  c.strokeStyle = b;
+  c.lineWidth = 4;
+  for (const turn of [0, 1.05, 2.1]) {
+    c.beginPath();
+    c.ellipse(190, 170, 155, 56, turn, 0, TAU);
+    c.stroke();
+  }
+  dot(c, 190, 170, 32, a);
+  for (const [x, y] of [[345, 170], [112, 35], [113, 304]]) dot(c, x, y, 11, a);
+}
+
+function burst(c, a, b) {
+  for (let i = 0; i < 28; i += 1) {
+    const x = Math.cos((i / 28) * TAU);
+    const y = Math.sin((i / 28) * TAU);
+    path(c, [[200 + x * 70, 170 + y * 70], [200 + x * 140, 170 + y * 140]], i % 2 ? a : b, 3);
+  }
+  c.strokeStyle = a;
+  c.lineWidth = 6;
+  c.beginPath();
+  c.arc(200, 170, 50, 0, TAU);
+  c.stroke();
+}
+
+export const motifs = { network, code, marketing: growth, accounts: growth, engineer, teacher, people, student, creative, minimal, rings, waves, arc, orbit, burst };

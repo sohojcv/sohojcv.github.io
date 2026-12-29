@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from './i18n.jsx';
@@ -15,8 +15,9 @@ const Column = ({ title, links }) => (
 
 export default function Footer() {
   const tr = useT();
+  const { pathname } = useLocation();
   return (
-    <footer className="footer">
+    <footer className={`footer${pathname.startsWith('/tools/banner') ? ' studio-foot' : ''}`}>
       <div className="footer-top">
         <div>
           <HomeLink dark />

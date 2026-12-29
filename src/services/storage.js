@@ -113,3 +113,27 @@ export async function saveBannerDraft({ photo, ...draft }) {
     // Storage is full or blocked: the page still works, the draft is just not kept.
   }
 }
+
+// Banner designs the person chose to keep. The photo is not stored.
+const SAVED = 'cv-maker:banner-designs';
+const readSaved = () => {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED)) || [];
+  } catch {
+    return [];
+  }
+};
+
+export async function listBannerDesigns() {
+  return readSaved();
+}
+
+export async function saveBannerDesign({ id = crypto.randomUUID(), name, data }) {
+  const item = { id, ownerId: 'guest', name, data, updatedAt: new Date().toISOString() };
+  localStorage.setItem(SAVED, JSON.stringify([item, ...readSaved().filter((d) => d.id !== id)]));
+  return item;
+}
+
+export async function deleteBannerDesign(id) {
+  localStorage.setItem(SAVED, JSON.stringify(readSaved().filter((d) => d.id !== id)));
+}
