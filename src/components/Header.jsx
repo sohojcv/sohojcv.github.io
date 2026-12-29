@@ -31,7 +31,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className={`topbar${pathname.startsWith('/tools/banner') ? ' studio-bar' : pathname === '/' ? ' home-bar' : ''}`}>
+    <header className={`topbar${pathname === '/' || pathname.startsWith('/tools/banner') ? ' home-bar' : ''}`}>
       <HomeLink onClick={close} />
       <button type="button" className="burger" aria-label={tr('Menu')} aria-expanded={open} aria-controls="main-menu" onClick={() => setOpen(!open)}>
         <span />

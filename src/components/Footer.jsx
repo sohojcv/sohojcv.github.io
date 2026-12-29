@@ -17,7 +17,7 @@ export default function Footer() {
   const tr = useT();
   const { pathname } = useLocation();
   return (
-    <footer className={`footer${pathname.startsWith('/tools/banner') ? ' studio-foot' : pathname === '/' ? ' home-foot' : ''}`}>
+    <footer className={`footer${pathname === '/' || pathname.startsWith('/tools/banner') ? ' home-foot' : ''}`}>
       <div className="footer-top">
         <div>
           <HomeLink dark />

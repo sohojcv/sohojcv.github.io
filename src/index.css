@@ -600,3 +600,13 @@ p { line-height: 1.6; }
 
 
 
+
+/* The floating header and green footer of the home and banner pages */
+.topbar.home-bar { top: 10px; width: calc(100% - 32px); max-width: 1216px; margin: 10px auto 0; padding: 0 20px; border: 1px solid #e3ebe4; border-radius: 20px; box-shadow: 0 10px 28px #0a2b2112; }
+.home-bar .account-link { background: #075c43; border-color: #075c43; }
+.footer.home-foot { background: #0b2f25; border-top: 0; padding-top: 48px; }
+.footer.home-foot h2 { color: #e6f3c2; }
+.footer.home-foot ul { gap: 16px; }
+@media (max-width: 800px) {
+  .topbar.home-bar { padding: 0 12px; width: calc(100% - 20px); }
+}

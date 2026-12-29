@@ -1,4 +1,4 @@
-/* The home page. Everything here is kept to .home, and the header and footer shown with it. */
+/* The home page. Everything here is kept to .home. */
 .home { --g: #075c43; --ink2: #162e27; --soft: #4f645b; --edge: #dfe9e2; color: var(--ink2); background: #fff; margin-top: calc(-1 * var(--header) - 10px); display: flow-root; }
 .home h1, .home h2, .home h3 { font-family: 'Inter Variable', system-ui, 'Noto Sans Bengali', sans-serif; font-weight: 800; letter-spacing: -.035em; }
 :lang(bn) .home h1, :lang(bn) .home h2, :lang(bn) .home h3 { letter-spacing: 0; line-height: 1.35; }
@@ -127,13 +127,6 @@
 .h-cta p { max-width: 40ch; margin: 0 0 24px; color: #d9ebe2; }
 .h-cta img { display: block; width: 100%; max-width: 410px; height: auto; margin-left: auto; }
 
-/* Header and footer with the home page */
-.topbar.home-bar { top: 10px; width: calc(100% - 32px); max-width: 1216px; margin: 10px auto 0; padding: 0 20px; border: 1px solid #e3ebe4; border-radius: 20px; box-shadow: 0 10px 28px #0a2b2112; }
-.home-bar .account-link { background: #075c43; border-color: #075c43; }
-.footer.home-foot { background: #0b2f25; border-top: 0; padding-top: 48px; }
-.footer.home-foot h2 { color: #e6f3c2; }
-.footer.home-foot ul { gap: 16px; }
-
 @media (max-width: 1100px) {
   .h-tools { grid-template-columns: repeat(6, 1fr); }
   .h-tool.wide { grid-column: span 3; }
@@ -165,9 +158,6 @@
   .h-section { padding: 52px 0; }
   .h-wrap.h-cta { width: calc(100% - 24px); margin: 48px auto; }
   .h-reasons, .h-tips { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 800px) {
-  .topbar.home-bar { padding: 0 12px; width: calc(100% - 20px); }
 }
 @media (prefers-reduced-motion: no-preference) {
   .h-scene { animation: h-float 7s ease-in-out infinite; }
