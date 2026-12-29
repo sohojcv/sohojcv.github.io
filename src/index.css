@@ -635,3 +635,5 @@ p { line-height: 1.6; }
   .float-ring::before { animation: turn 30s linear infinite; }
 }
 @keyframes turn { to { rotate: 1turn; } }
+
+.design-group h3 { margin: 0 0 8px; font-size: var(--t-small); }

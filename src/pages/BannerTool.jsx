@@ -8,6 +8,11 @@ import { useT } from '../components/i18n.jsx';
 // Shown in the preview until the user types something. Never downloaded.
 const sample = { name: 'Your Name', title: 'Your job title | Your main skill', slogan: 'A short line about how you help' };
 
+const groups = [
+  ['By profession', designs.filter((d) => d.motif)],
+  ['Simple', designs.filter((d) => !d.motif)],
+];
+
 export default function BannerTool() {
   const tr = useT();
   const canvas = useRef(null);
@@ -60,13 +65,18 @@ export default function BannerTool() {
       </div>
       <p className="muted">{tr('The dashed circle shows where LinkedIn puts your profile photo. It is not part of the download.')}</p>
       <div className="card">
-        <div className="filters" role="group" aria-label={tr('Design')}>
-          {designs.map((d) => (
-            <button key={d.id} type="button" className={`btn${d.id === designId ? ' btn-primary' : ''}`} aria-pressed={d.id === designId} onClick={() => setDesignId(d.id)}>
-              <i style={{ background: `linear-gradient(120deg, ${d.bg[0]}, ${d.bg[2]})` }} aria-hidden="true" />{tr(d.name)}
-            </button>
-          ))}
-        </div>
+        {groups.map(([label, list]) => (
+          <div key={label} className="design-group">
+            <h3>{tr(label)}</h3>
+            <div className="filters" role="group" aria-label={tr(label)}>
+              {list.map((d) => (
+                <button key={d.id} type="button" className={`btn${d.id === designId ? ' btn-primary' : ''}`} aria-pressed={d.id === designId} onClick={() => setDesignId(d.id)}>
+                  <i style={{ background: `linear-gradient(120deg, ${d.bg[0]}, ${d.bg[2]})` }} aria-hidden="true" />{tr(d.name)}
+                </button>
+              ))}
+            </div>
+          </div>
+        ))}
         {field('name', 'Name', 40)}
         {field('title', 'Job title', 90)}
         {field('slogan', 'Slogan', 100)}

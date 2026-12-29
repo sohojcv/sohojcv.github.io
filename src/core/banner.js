@@ -1,4 +1,6 @@
 // Draws a LinkedIn banner on a canvas. Everything stays in the browser.
+import { motifs } from './bannerMotifs.js';
+
 export const BANNER = { width: 1584, height: 396 };
 
 // bg: gradient stops; accent: the small line and shapes.
@@ -8,6 +10,17 @@ export const designs = [
   { id: 'navy', name: 'Navy', bg: ['#0b1530', '#14265a', '#24408e'], ink: '#ffffff', sub: '#c8d4f5', accent: '#5fb6ff' },
   { id: 'sunrise', name: 'Sunrise', bg: ['#ffe3b3', '#ffc9a8', '#f59aa6'], ink: '#2b1620', sub: '#5a3440', accent: '#8a2846' },
   { id: 'clean', name: 'Clean white', bg: ['#ffffff', '#ffffff', '#f1f5f4'], ink: '#13231e', sub: '#55645f', accent: '#0f4c3a' },
+  // By profession: `line` is the second colour of the drawing named in `motif`.
+  { id: 'it', name: 'IT / Network', bg: ['#06182b', '#0b2a45', '#0e3d5c'], ink: '#ffffff', sub: '#c4dcec', accent: '#2ee6c5', line: '#5f93bd', motif: 'network' },
+  { id: 'developer', name: 'Developer', bg: ['#0d1117', '#161b22', '#222b38'], ink: '#f0f6fc', sub: '#b8c4d2', accent: '#7ee787', line: '#8b98a9', motif: 'code' },
+  { id: 'marketing', name: 'Marketing', bg: ['#3b0f4f', '#6a1b6e', '#a32a72'], ink: '#ffffff', sub: '#f3d5ea', accent: '#ffb703', line: '#d98cc6', motif: 'marketing' },
+  { id: 'accounts', name: 'Accounts / Banking', bg: ['#06251d', '#0b3b2e', '#11533f'], ink: '#ffffff', sub: '#cde6da', accent: '#e0b84a', line: '#7fb59f', motif: 'accounts' },
+  { id: 'engineer', name: 'Engineer', bg: ['#0f3460', '#14467d', '#1a5a9c'], ink: '#ffffff', sub: '#d3e3f6', accent: '#ffb02e', line: '#a9c8ee', motif: 'engineer' },
+  { id: 'teacher', name: 'Teacher', bg: ['#fdf6e3', '#faefd2', '#f3e3b8'], ink: '#2b2416', sub: '#5c5038', accent: '#2a7f62', line: '#3d5a80', motif: 'teacher' },
+  { id: 'hr', name: 'HR', bg: ['#eef4ff', '#e2ecfd', '#cfdcf8'], ink: '#14213d', sub: '#435173', accent: '#e76f51', line: '#4361a8', motif: 'people' },
+  { id: 'student', name: 'Student / Fresher', bg: ['#eafaf6', '#d5f1ea', '#bfe6dd'], ink: '#0d2b2a', sub: '#3c5c59', accent: '#e09f1f', line: '#1f5c59', motif: 'student' },
+  { id: 'creative', name: 'Creative', bg: ['#fff7f3', '#ffece4', '#ffdfe6'], ink: '#241623', sub: '#5b4356', accent: '#ef476f', line: '#118ab2', motif: 'creative' },
+  { id: 'minimal', name: 'Minimal', bg: ['#f7f7f5', '#f2f2ef', '#e9e9e4'], ink: '#171717', sub: '#525252', accent: '#171717', line: '#b5b5ae', motif: 'minimal' },
 ];
 
 const DISPLAY = "'Space Grotesk Variable', 'Noto Sans Bengali', sans-serif";
@@ -65,6 +78,21 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   // LinkedIn's profile photo covers the bottom left, so text starts to the right of it.
   const left = 440;
   let right = width - 90;
+  // The drawing sits on the right. With a photo there, it moves to the top left.
+  if (design.motif) {
+    c.save();
+    if (photo) {
+      c.translate(56, 18);
+      c.scale(0.62, 0.62);
+    } else {
+      c.translate(width - 390, 28);
+      right = width - 420;
+    }
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    motifs[design.motif](c, accent, design.line);
+    c.restore();
+  }
   if (photo) {
     const r = 150;
     const cx = width - 90 - r;
