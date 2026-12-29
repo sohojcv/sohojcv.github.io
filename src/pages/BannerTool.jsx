@@ -1,31 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
-import { demoData } from '../core/demo.js';
 import { BANNER, designs, drawBanner, loadFonts } from '../core/banner.js';
 import { saveBlob } from '../core/image.js';
-import ToolHero from '../components/ToolHero.jsx';
+import FloatHero from '../components/FloatHero.jsx';
+import { bannerIcon, bannerItems } from '../components/bannerArt.jsx';
 import { useT } from '../components/i18n.jsx';
 
 // Shown in the preview until the user types something. Never downloaded.
 const sample = { name: 'Your Name', title: 'Your job title | Your main skill', slogan: 'A short line about how you help' };
-
-// The hero shows three finished designs, without phone or email.
-const showcase = ['silver', 'forest', 'sunrise'].map((id) => designs.find((d) => d.id === id));
-
-function Sample({ design }) {
-  const canvas = useRef(null);
-  useEffect(() => {
-    let stale = false;
-    const { name, title, photo } = demoData.basics;
-    const shown = { name, title, slogan: 'Leading with knowledge, growing with technology' };
-    const image = new Image();
-    image.src = photo || '';
-    Promise.all([loadFonts(Object.values(shown).join('')), image.decode()].map((p) => p.catch(() => {}))).then(() => {
-      if (!stale) drawBanner(canvas.current, { ...shown, design, photo: image.width ? image : null });
-    });
-    return () => { stale = true; };
-  }, [design]);
-  return <canvas ref={canvas} width={BANNER.width} height={BANNER.height} />;
-}
 
 export default function BannerTool() {
   const tr = useT();
@@ -69,11 +50,9 @@ export default function BannerTool() {
 
   return (
     <>
-    <ToolHero title="LinkedIn Banner Maker" text="Make a banner for your LinkedIn profile. The image never leaves your device." action="Make your banner">
-      <div className="banner-fan" aria-hidden="true">
-        {showcase.map((d) => <Sample key={d.id} design={d} />)}
-      </div>
-    </ToolHero>
+    <FloatHero items={bannerItems} icon={bannerIcon} badge="LinkedIn Banner Maker" title="Your profile, noticed at first sight"
+      text="Make a professional LinkedIn banner in a minute. Pick a design, add your name and download." action="Make your banner"
+      second="See designs" secondTarget=".filters" note="Free. No account. Your photo never leaves your device." />
     <div className="wrap prose banner-tool">
       <div className="banner-preview">
         <canvas ref={canvas} width={BANNER.width} height={BANNER.height} role="img" aria-label={tr('Banner preview')} />

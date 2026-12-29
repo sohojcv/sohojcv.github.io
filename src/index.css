@@ -548,18 +548,6 @@ p { line-height: 1.6; }
 /* A single card left on the last row sits in the middle */
 @media screen and (min-width: 801px) { .card-grid.three > :last-child:nth-child(3n + 1) { grid-column: 2; } }
 
-/* Banner maker hero: three finished banners */
-.banner-fan { display: grid; gap: 16px; width: min(440px, 100%); margin: 34px auto 0; }
-.banner-fan canvas { width: 92%; height: auto; border-radius: 8px; box-shadow: 0 22px 44px #00000080; }
-.banner-fan canvas:nth-child(1) { rotate: -3deg; }
-.banner-fan canvas:nth-child(2) { justify-self: end; rotate: 2deg; }
-.banner-fan canvas:nth-child(3) { rotate: -2deg; }
-@media screen and (min-width: 1000px) { .banner-fan { margin: 0; } }
-@media screen and (prefers-reduced-motion: no-preference) {
-  .banner-fan canvas { animation: settle .8s cubic-bezier(.22, 1, .36, 1) both, float 6s ease-in-out 1s infinite; will-change: transform; }
-  .banner-fan canvas:nth-child(2) { animation-delay: .1s, 2.2s; }
-  .banner-fan canvas:nth-child(3) { animation-delay: .2s, 3.4s; }
-}
 .banner-tool { scroll-margin-top: 70px; }
 
 /* Career tool heroes */
@@ -603,3 +591,42 @@ p { line-height: 1.6; }
 .support-card { position: fixed; right: 16px; bottom: 16px; z-index: 30; width: min(340px, calc(100% - 32px)); padding: 16px; background: #fff; border: 2px solid #d4a72c; border-radius: 14px; box-shadow: 0 18px 40px #0003; }
 .support-card p { margin: 0 0 12px; }
 @media print { .support-card { display: none !important; } }
+
+/* Floating hero: words in the middle, drawings around them */
+.hero.float-hero { position: relative; display: block; overflow: hidden; padding: 34px 20px 52px; text-align: center; }
+.float-hero .hero-copy { position: relative; max-width: 620px; margin: 0 auto; }
+.float-hero .hero-copy h1 { max-width: 17ch; margin-inline: auto; }
+.float-hero .hero-copy p { max-width: 50ch; margin-inline: auto; }
+.float-hero .hero-actions { justify-content: center; }
+.float-hero small { display: block; margin-top: 18px; font-size: var(--t-small); color: #9fbab0; }
+.float-ring { position: relative; display: grid; place-items: center; width: 128px; height: 128px; margin: 0 auto 18px; }
+.float-ring::before { content: ''; position: absolute; inset: 0; border: 2px dashed #d4a72c99; border-radius: 50%; }
+.float-ring div { width: 96px; height: 96px; padding: 12px; background: #ffffff14; border: 1px solid #ffffff2e; border-radius: 24px; box-shadow: 0 16px 30px #00000059; }
+.float-ring svg, .float-item svg { display: block; width: 100%; height: auto; }
+.float-items { position: absolute; inset: 0; pointer-events: none; }
+.float-item { position: absolute; top: var(--y); width: var(--w); rotate: var(--turn); }
+.float-item[data-side='left'] { left: var(--x); }
+.float-item[data-side='right'] { right: var(--x); }
+.float-item > span { display: block; filter: drop-shadow(0 12px 16px #0006); }
+.float-item.far > span { filter: blur(3px); opacity: .6; }
+.float-pill { display: flex; align-items: center; gap: 8px; padding: 9px 15px; font-size: var(--t-small); font-weight: 700; color: var(--ink); white-space: nowrap; background: #fff; border-radius: 999px; }
+.float-pill i { width: 11px; height: 11px; border-radius: 50%; }
+@media screen and (max-width: 1150px) {
+  .float-item.inner { display: none; }
+  .float-item { width: calc(var(--w) * .7); }
+}
+@media screen and (max-width: 799px) {
+  .hero.float-hero { padding-bottom: 132px; }
+  .float-item.wide-only { display: none; }
+  .float-item:not(.wide-only) { display: block; top: var(--py); width: calc(var(--w) * .66); }
+  .float-item[data-side='left'] { left: var(--px); }
+  .float-item[data-side='right'] { right: var(--px); }
+  .float-item.low { top: auto; bottom: var(--py); }
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  .float-item > span { animation: float 6s ease-in-out infinite; }
+  .float-item:nth-child(3n + 2) > span { animation-delay: -2s; }
+  .float-item:nth-child(3n) > span { animation-delay: -4s; }
+  .float-ring::before { animation: turn 30s linear infinite; }
+}
+@keyframes turn { to { rotate: 1turn; } }

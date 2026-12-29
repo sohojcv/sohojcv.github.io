@@ -543,4 +543,10 @@ export const bn = {
   'A teal header, bar headings and boxed achievements.': 'টিল হেডার, বার শিরোনাম ও বক্সে প্রধান অর্জন।',
   'A centred serif CV with headings between two rules.': 'মাঝখানে সাজানো serif CV, দুই লাইনের মাঝে শিরোনাম।',
   'Blue headings, a dark name card under your photo and language dots.': 'নীল শিরোনাম, ছবির নিচে নামের কার্ড ও ভাষার dot।',
+  'Your profile, noticed at first sight': 'আপনার প্রোফাইল, প্রথম দেখাতেই নজরে',
+  'Make a professional LinkedIn banner in a minute. Pick a design, add your name and download.': 'এক মিনিটে প্রফেশনাল LinkedIn ব্যানার বানান। ডিজাইন বেছে নাম লিখে ডাউনলোড করুন।',
+  'See designs': 'ডিজাইন দেখুন',
+  'Free. No account. Your photo never leaves your device.': 'ফ্রি। অ্যাকাউন্ট লাগে না। আপনার ছবি ডিভাইসের বাইরে যায় না।',
+  'Open to work': 'চাকরি খুঁজছি',
+  'Profile viewed': 'প্রোফাইল দেখা হয়েছে',
 };
