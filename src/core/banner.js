@@ -199,16 +199,17 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
   const area = right - left;
   const center = left + area / 2;
   const blocks = [];
-  if (name) blocks.push({ ...fitText(c, name, { font: (p) => `700 ${p}px ${DISPLAY}`, size: 72, min: 36, width: area, max: 1 }), font: (p) => `700 ${p}px ${DISPLAY}`, color: ink });
-  if (title) blocks.push({ ...fitText(c, title, { font: (p) => `600 ${p}px ${BODY}`, size: 32, min: 22, width: area, max: 2 }), font: (p) => `600 ${p}px ${BODY}`, color: sub });
-  if (slogan) blocks.push({ ...fitText(c, slogan, { font: (p) => `500 ${p}px ${BODY}`, size: 30, min: 20, width: area, max: 2 }), font: (p) => `500 ${p}px ${BODY}`, color: sub, rule: true });
+  if (name) blocks.push({ key: 'name', ...fitText(c, name, { font: (p) => `700 ${p}px ${DISPLAY}`, size: 72, min: 36, width: area, max: 1 }), font: (p) => `700 ${p}px ${DISPLAY}`, color: ink });
+  if (title) blocks.push({ key: 'title', ...fitText(c, title, { font: (p) => `600 ${p}px ${BODY}`, size: 32, min: 22, width: area, max: 2 }), font: (p) => `600 ${p}px ${BODY}`, color: sub });
+  if (slogan) blocks.push({ key: 'slogan', ...fitText(c, slogan, { font: (p) => `500 ${p}px ${BODY}`, size: 30, min: 20, width: area, max: 2 }), font: (p) => `500 ${p}px ${BODY}`, color: sub, rule: true });
 
   const contact = [phone, email].map((v) => v?.trim()).filter(Boolean).join('   •   ');
-  if (contact) blocks.push({ ...fitText(c, contact, { font: (p) => `600 ${p}px ${BODY}`, size: 24, min: 16, width: area, max: 1 }), font: (p) => `600 ${p}px ${BODY}`, color: ink });
+  if (contact) blocks.push({ key: 'contact', ...fitText(c, contact, { font: (p) => `600 ${p}px ${BODY}`, size: 24, min: 16, width: area, max: 1 }), font: (p) => `600 ${p}px ${BODY}`, color: ink });
 
   c.textAlign = 'center';
   c.textBaseline = 'middle';
   const rows = blocks.map((block) => ({
+    key: block.key,
     h: block.lines.length * block.px * 1.3,
     w: Math.max(...block.lines.map((line) => { c.font = block.font(block.px); return c.measureText(line).width; })),
     rule: block.rule,
@@ -219,32 +220,34 @@ export function drawBanner(canvas, { design, name, title, slogan, phone, email, 
     },
   }));
   // Skills go above the contact line; the status label goes above everything.
-  if (skills.length) rows.splice(rows.length - (contact ? 1 : 0), 0, pills(c, skills, area, { size: 22, stroke: accent, color: ink }));
-  if (badge) rows.unshift(pills(c, [badge], area, { size: 20, fill: '#ffffff', color: '#13231e', dot: '#1f9d62' }));
+  if (skills.length) rows.splice(rows.length - (contact ? 1 : 0), 0, { key: 'skills', ...pills(c, skills, area, { size: 22, stroke: accent, color: ink }) });
+  if (badge) rows.unshift({ key: 'badge', ...pills(c, [badge], area, { size: 20, fill: '#ffffff', color: '#13231e', dot: '#1f9d62' }) });
 
   const gap = contact || skills.length || badge ? 12 : 18;
   const rule = 30;
   const total = rows.reduce((sum, row, i) => sum + row.h + (i ? gap : 0) + (row.rule && i ? rule : 0), 0);
   // A full banner is scaled down, so nothing is cut off.
   const scale = Math.min(1, (height - 28) / total);
-  const [tx, ty] = move('text');
-  const wide = Math.max(0, ...rows.map((row) => row.w)) * scale;
-  if (rows.length) boxes.text = [center - wide / 2 + tx, (height - total * scale) / 2 + ty, wide, total * scale];
   c.save();
-  c.translate(tx, ty);
   c.translate(center, height / 2);
   c.scale(scale, scale);
   c.translate(-center, -height / 2);
   let y = (height - total) / 2;
+  // Every line of words can be moved on its own.
   rows.forEach((row, i) => {
     if (i) y += gap;
-    if (row.rule && i) {
+    const ruled = row.rule && i ? rule : 0;
+    const [dx, dy] = move(row.key);
+    boxes[row.key] = [center - (row.w * scale) / 2 + dx, height / 2 + (y - height / 2) * scale + dy, row.w * scale, (row.h + ruled) * scale];
+    c.save();
+    c.translate(dx / scale, dy / scale);
+    if (ruled) {
       c.fillStyle = accent;
       c.fillRect(center - 60, y + 4, 120, 6);
-      y += rule;
     }
-    row.draw(center, y);
-    y += row.h;
+    row.draw(center, y + ruled);
+    c.restore();
+    y += ruled + row.h;
   });
   c.restore();
 

@@ -101,7 +101,7 @@ export default function BannerEditor() {
         <span aria-hidden="true">{tr('Profile photo')}</span>
       </div>
       <p className="muted">{tr('The dashed circle shows where LinkedIn puts your profile photo. It is not part of the download.')}</p>
-      <p className="muted">{tr('Drag the text, photo or drawing to move it.')}</p>
+      <p className="muted">{tr('Drag any line of text, the photo or the drawing to move it on its own.')}</p>
       {Object.keys(moves).length > 0 && <button type="button" className="btn" onClick={() => setMoves({})}>{tr('Reset positions')}</button>}
       <div className="card">
         {groups.map(([label, list]) => (

@@ -581,6 +581,6 @@ export const bn = {
   'Clear all': 'সব মুছুন',
   'What you type stays in this browser, so it is here next time.': 'আপনার লেখা এই ব্রাউজারেই থাকে, তাই পরেরবারও পাবেন।',
   'The banner maker also keeps what you type in this browser. The Clear all button removes it.': 'ব্যানার মেকারে যা লেখেন তাও এই ব্রাউজারেই থাকে। "সব মুছুন" বাটনে তা মুছে যায়।',
-  'Drag the text, photo or drawing to move it.': 'লেখা, ছবি বা আঁকা টেনে সরাতে পারবেন।',
+  'Drag any line of text, the photo or the drawing to move it on its own.': 'যেকোনো লাইন, ছবি বা আঁকা আলাদা করে টেনে সরাতে পারবেন।',
   'Reset positions': 'আগের জায়গায় নিন',
 };

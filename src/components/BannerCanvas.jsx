@@ -2,9 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { BANNER, drawBanner, loadFonts } from '../core/banner.js';
 import { useT } from './i18n.jsx';
 
-// The part on top is tried first.
-const PARTS = ['photo', 'text', 'art'];
-
 // A part can be moved, but its middle always stays on the banner.
 function clamp(box, move, dx, dy) {
   const [x, y, w, h] = box;
@@ -21,7 +18,7 @@ export default function BannerCanvas({ canvas, banner, moves, onMove }) {
   const tr = useT();
   const boxes = useRef({});
   const drag = useRef(null);
-  const last = useRef('text');
+  const last = useRef('name');
   const [over, setOver] = useState(false);
 
   useEffect(() => {
@@ -38,10 +35,13 @@ export default function BannerCanvas({ canvas, banner, moves, onMove }) {
     const rect = canvas.current.getBoundingClientRect();
     return [((event.clientX - rect.left) * BANNER.width) / rect.width, ((event.clientY - rect.top) * BANNER.height) / rect.height];
   };
-  const hit = ([px, py]) => PARTS.find((key) => {
-    const box = boxes.current[key];
-    return box && px >= box[0] && px <= box[0] + box[2] && py >= box[1] && py <= box[1] + box[3];
-  });
+  // Lines of words are thin on a phone, so a near miss counts and the closest part wins. The drawing is last.
+  const hit = ([px, py]) => {
+    const near = Object.entries(boxes.current)
+      .filter(([, [x, y, w, h]]) => px >= x - 20 && px <= x + w + 20 && py >= y - 14 && py <= y + h + 14)
+      .map(([key, [, y, , h]]) => [key, key === 'photo' ? -1 : key === 'art' ? Infinity : Math.abs(py - y - h / 2)]);
+    return near.sort((a, b) => a[1] - b[1])[0]?.[0];
+  };
 
   function down(event) {
     const point = at(event);
