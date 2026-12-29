@@ -722,4 +722,7 @@ export const bn = {
   'Creative Current': 'ক্রিয়েটিভ কারেন্ট',
   'Next Chapter': 'নেক্সট চ্যাপ্টার',
   'Signature Story': 'সিগনেচার স্টোরি',
+  'Preview banner': 'ব্যানার দেখুন',
+  'Template preview': 'টেমপ্লেট প্রিভিউ',
+  'View on a Profile': 'প্রোফাইলে দেখুন',
 };

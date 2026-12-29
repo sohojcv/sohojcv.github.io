@@ -1,6 +1,7 @@
 // Line icons of the banner pages.
 const paths = {
   arrow: 'M5 12h14M13 6l6 6-6 6',
+  close: 'M6 6l12 12M18 6L6 18',
   open: 'M7 17L17 7M8 7h9v9',
   check: 'M5 12.5l4.5 4.5L19 7.5',
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4.5 20c.8-3.6 3.8-5.5 7.5-5.5s6.7 1.9 7.5 5.5',

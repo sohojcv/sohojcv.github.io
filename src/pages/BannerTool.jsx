@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { designs, professions } from '../core/banner.js';
+import { BANNER, designs, professions } from '../core/banner.js';
 import BannerThumb from '../components/BannerThumb.jsx';
+import ProfileBanner from '../components/ProfileBanner.jsx';
 import StudioIcon from '../components/StudioIcon.jsx';
 import { useT } from '../components/i18n.jsx';
 import hero from '../assets/banner/hero.webp';
 import profile from '../assets/banner/profile.webp';
-import cta from '../assets/banner/cta.webp';
 import step1 from '../assets/banner/step1.webp';
 import step2 from '../assets/banner/step2.webp';
 import step3 from '../assets/banner/step3.webp';
@@ -69,26 +69,36 @@ function Heading({ eyebrow, title, text, left }) {
 }
 
 // The chosen design, large.
-function Viewer({ design, onClose }) {
+function Viewer({ design, onClose, onProfile }) {
   const tr = useT();
   const dialog = useRef(null);
+  const picked = useRef(false);
   useEffect(() => {
     if (!dialog.current.open) dialog.current.showModal();
   }, []);
+  // Closing gives focus back to the card, so the page moves down only after that.
+  const closed = () => {
+    onClose();
+    if (picked.current) setTimeout(() => onProfile(design), 0);
+  };
   return (
-    <dialog ref={dialog} className="viewer banner-viewer" aria-label={tr(design.name)} onClose={onClose}
+    <dialog ref={dialog} className="viewer banner-viewer" aria-label={tr(design.name)} onClose={closed}
       onClick={(e) => e.target === dialog.current && dialog.current.close()}>
-      <div className="viewer-head">
-        <h2>{tr(design.name)}</h2>
-        <Link className="s-btn primary" to={editor(design.id)}>{tr('Customize Template')}</Link>
-        <button type="button" className="s-btn" onClick={() => dialog.current.close()}>{tr('Close')}</button>
+      <div className="s-viewer-head">
+        <div><p>{tr('Template preview')}</p><h2>{tr(design.name)}</h2></div>
+        <button type="button" className="s-btn" aria-label={tr('Close')} onClick={() => dialog.current.close()}><StudioIcon name="close" /></button>
       </div>
       <BannerThumb design={design} />
+      <p className="s-viewer-size">{tr(jobName[design.job])} · {BANNER.width} × {BANNER.height} px</p>
+      <div className="s-buttons">
+        <Link className="s-btn primary" to={editor(design.id)}>{tr('Customize Template')}<StudioIcon name="arrow" /></Link>
+        <button type="button" className="s-btn" onClick={() => { picked.current = true; dialog.current.close(); }}>{tr('View on a Profile')}</button>
+      </div>
     </dialog>
   );
 }
 
-function Library({ job, setJob }) {
+function Library({ job, setJob, onProfile }) {
   const tr = useT();
   const [query, setQuery] = useState('');
   const [tab, setTab] = useState('all');
@@ -124,7 +134,10 @@ function Library({ job, setJob }) {
         <ul className="s-cards">
           {shown.map((d) => (
             <li key={d.id}>
-              <Link to={editor(d.id)} tabIndex={-1} aria-hidden="true"><BannerThumb design={d} /></Link>
+              <button type="button" className="s-peek" onClick={() => setOpen(d)} aria-label={`${tr('Preview banner')}: ${tr(d.name)}`}>
+                <BannerThumb design={d} />
+                <span><StudioIcon name="eye" size={16} />{tr('Preview banner')}</span>
+              </button>
               <div className="s-card-name">
                 <div><h3>{tr(d.name)}</h3><p>{tr(jobName[d.job])}</p></div>
                 {popular.includes(d.id) && <span>{tr('Popular')}</span>}
@@ -142,13 +155,13 @@ function Library({ job, setJob }) {
           </button>
         )}
       </div>
-      {open && <Viewer design={open} onClose={() => setOpen(null)} />}
+      {open && <Viewer design={open} onClose={() => setOpen(null)} onProfile={onProfile} />}
     </section>
   );
 }
 
 // How the banner looks on a profile, on a computer and on a phone.
-function ProfilePreview() {
+function ProfilePreview({ design }) {
   const tr = useT();
   const [phone, setPhone] = useState(false);
   const [plain, setPlain] = useState(false);
@@ -156,6 +169,7 @@ function ProfilePreview() {
   const screen = (
     <span className="s-screen">
       <img src={profile} alt={tr('Sample LinkedIn profile with a banner')} width="595" height="333" loading="lazy" />
+      {design && !plain && <ProfileBanner design={design} words={olivia} />}
       {plain && (
         <svg viewBox="0 0 595 333" preserveAspectRatio="none" aria-hidden="true">
           <path fill="#a6b5bd" fillRule="evenodd" d="M1 41h593v148H1zM59 145a37.500 37.500 0 100 75 37.500 37.500 0 000-75z" clipPath="url(#s-banner)" />
@@ -165,18 +179,18 @@ function ProfilePreview() {
     </span>
   );
   return (
-    <section className="s-section">
+    <section className="s-section" id="banner-profile">
       <div className="s-wrap s-split">
         <div>
           <Heading left eyebrow="LinkedIn preview" title="See How Your Banner Will Look on LinkedIn"
             text="See where your profile photo overlaps your banner and how your design reads on desktop and mobile." />
           <div className="s-buttons">
-            <Link className="s-btn primary" to={editor(FIRST)}>{tr('Create My Banner')}<StudioIcon name="arrow" /></Link>
+            <Link className="s-btn primary" to={editor(design?.id || FIRST)}>{tr('Create My Banner')}<StudioIcon name="arrow" /></Link>
             <button type="button" className="s-btn" aria-pressed={plain} onClick={() => setPlain(!plain)}>{tr(plain ? 'Show my banner' : 'Compare with default')}</button>
           </div>
         </div>
         <div className={`s-devices${phone ? ' phone' : ''}`}>
-          <span className="s-chip">{plain ? tr('Default') : tr('Forest')}</span>
+          <span className="s-chip">{plain ? tr('Default') : tr(design?.name || 'Forest')}</span>
           <div className="s-switch" role="group" aria-label={tr('Device')}>
             <button type="button" aria-pressed={!phone} aria-label={tr('Desktop')} onClick={() => setPhone(false)}><StudioIcon name="monitor" /></button>
             <button type="button" aria-pressed={phone} aria-label={tr('Mobile')} onClick={() => setPhone(true)}><StudioIcon name="phone" /></button>
@@ -192,6 +206,11 @@ function ProfilePreview() {
 export default function BannerTool() {
   const tr = useT();
   const [job, setJob] = useState('');
+  const [onProfile, setOnProfile] = useState(null);
+  const view = (design) => {
+    setOnProfile(design);
+    scrollTo('banner-profile');
+  };
 
   return (
     <div className="studio">
@@ -226,8 +245,8 @@ export default function BannerTool() {
         </div>
       </section>
 
-      <Library job={job} setJob={setJob} />
-      <ProfilePreview />
+      <Library job={job} setJob={setJob} onProfile={view} />
+      <ProfilePreview design={onProfile} />
 
       <section className="s-section tint" id="how-it-works">
         <div className="s-wrap">
@@ -302,7 +321,10 @@ export default function BannerTool() {
           <p>{tr('Create a professional banner and make your first impression count.')}</p>
           <Link className="s-btn gold" to={editor(FIRST)}>{tr('Create My Banner')}<StudioIcon name="arrow" /></Link>
         </div>
-        <img src={cta} alt="" width="441" height="160" loading="lazy" />
+        <div className="s-frame" aria-hidden="true">
+          <BannerThumb design={forest} words={olivia} />
+          <b><StudioIcon name="check" size={20} /></b>
+        </div>
       </section>
     </div>
   );
