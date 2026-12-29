@@ -151,17 +151,11 @@
 @keyframes s-float { 50% { translate: 0 -10px; } }
 @media (prefers-reduced-motion: no-preference) {
   .s-art { animation: s-float 6s ease-in-out infinite; }
-  .s-jobs img { animation: s-float 5s ease-in-out infinite; }
-  .s-jobs button:nth-child(even) img { animation-delay: -2.5s; }
-  .s-steps img { animation: s-float 5s ease-in-out infinite; }
-  .s-steps li:nth-child(2) img { animation-delay: -1.7s; }
-  .s-steps li:nth-child(3) img { animation-delay: -3.4s; }
   .s-window { animation: s-float 7s ease-in-out infinite; }
   .s-mock > b { animation: s-float 4s ease-in-out infinite; }
   .s-swatches { animation: s-float 5s ease-in-out -2s infinite; }
-  .s-small { animation: s-float 5s ease-in-out infinite; }
   .s-frame { animation: s-float 6s ease-in-out infinite; }
-  .s-frame b { animation: s-float 3s ease-in-out infinite; }
+  .s-frame b { animation: s-float 7s ease-in-out infinite; }
 }
 
 /* Header and footer on the banner pages */
