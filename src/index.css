@@ -610,3 +610,7 @@ p { line-height: 1.6; }
 @media (max-width: 800px) {
   .topbar.home-bar { padding: 0 12px; width: calc(100% - 20px); }
 }
+
+/* CV editor: its sticky tools sit below the floating header, which starts 10px down */
+:root:has(.editor) { --header: 77px; }
+:root:has(.editor) .topbar.home-bar { height: 67px; }
