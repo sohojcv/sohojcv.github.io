@@ -16,6 +16,7 @@ export function writeLetter(style, form) {
   const skills = v('skills', '[your skills]');
   const achievement = v('achievement', '[one real result or project]').replace(/\s*[.!?]+$/, '');
   const proof = `One example of my work: ${achievement}.`;
+  const why = v('why', '').replace(/\s*[.!?]+$/, '');
 
   const bodies = {
     professional: [
@@ -48,6 +49,9 @@ export function writeLetter(style, form) {
     ],
   };
 
+  const body = [...(bodies[style] || bodies.professional)];
+  if (why) body.splice(-1, 0, `${why}.`);
+
   const subject = style === 'short' ? `Subject: Application for ${job} - ${name}\n\n` : '';
-  return `${subject}Dear ${manager},\n\n${(bodies[style] || bodies.professional).join('\n\n')}\n\nSincerely,\n${name}`;
+  return `${subject}Dear ${manager},\n\n${body.join('\n\n')}\n\nSincerely,\n${name}`;
 }
