@@ -4,7 +4,7 @@ import { demoData, demoFor } from '../core/demo.js';
 import { process, services } from '../core/services.js';
 import { templates } from '../templates/registry.js';
 import { useT } from '../components/i18n.jsx';
-import hero from '../assets/home/hero.svg';
+import hero from '../assets/home/services-hero.svg';
 import '../home.css';
 import '../services.css';
 
@@ -81,7 +81,7 @@ export default function Services() {
             </div>
             <ul className="h-ticks">{ticks.map((t) => <li key={t}>{tr(t)}</li>)}</ul>
           </div>
-          <img className="h-scene" src={hero} alt="" width="600" height="450" />
+          <img className="h-scene" src={hero} alt="" width="800" height="560" />
         </div>
       </section>
 

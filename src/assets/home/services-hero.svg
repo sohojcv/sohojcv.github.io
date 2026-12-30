@@ -1,0 +1,292 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" width="100%" height="100%">
+  <defs>
+    
+    <linearGradient id="bg-blob-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#EAF4EE" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#D1EFE0" stop-opacity="0.6" />
+    </linearGradient>
+    <linearGradient id="circle-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#059669" stop-opacity="0.05" />
+    </linearGradient>
+    <linearGradient id="gold-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="100%" stop-color="#F59E0B" />
+    </linearGradient>
+    <linearGradient id="desk-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FEFAF5" />
+      <stop offset="100%" stop-color="#F3E5D4" />
+    </linearGradient>
+    <linearGradient id="laptop-screen" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#E0F2FE" />
+      <stop offset="100%" stop-color="#BAE6FD" />
+    </linearGradient>
+    
+    
+    <filter id="card-shadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#07442F" flood-opacity="0.08" />
+    </filter>
+    <filter id="element-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="5" stdDeviation="6" flood-color="#07442F" flood-opacity="0.12" />
+    </filter>
+  </defs>
+
+  
+  <g id="background-elements">
+    <path d="M 100 240 C 100 100, 240 50, 420 70 C 600 90, 740 160, 750 300 C 760 440, 620 510, 430 490 C 240 470, 100 400, 100 240 Z" fill="url(#bg-blob-grad)" />
+    <circle cx="150" cy="160" r="45" fill="#EAF4EE" opacity="0.8" />
+    <circle cx="690" cy="150" r="35" fill="url(#circle-grad)" />
+    <circle cx="120" cy="380" r="28" fill="#D1FAE5" opacity="0.7" />
+    <circle cx="700" cy="390" r="22" fill="#FBBF24" opacity="0.15" />
+
+    
+    <g fill="#10B981" opacity="0.25">
+      <circle cx="210" cy="110" r="2.5" /><circle cx="230" cy="110" r="2.5" /><circle cx="250" cy="110" r="2.5" />
+      <circle cx="210" cy="123" r="2.5" /><circle cx="230" cy="123" r="2.5" /><circle cx="250" cy="123" r="2.5" />
+      <circle cx="210" cy="136" r="2.5" /><circle cx="230" cy="136" r="2.5" /><circle cx="250" cy="136" r="2.5" />
+    </g>
+    <g fill="#10B981" opacity="0.25">
+      <circle cx="650" cy="420" r="2.5" /><circle cx="665" cy="420" r="2.5" /><circle cx="680" cy="420" r="2.5" />
+      <circle cx="650" cy="433" r="2.5" /><circle cx="665" cy="433" r="2.5" /><circle cx="680" cy="433" r="2.5" />
+    </g>
+
+    
+    <g fill="#34D399" opacity="0.4">
+      <path d="M 85 220 Q 100 200 120 225 Q 100 240 85 220 Z" />
+      <path d="M 110 205 Q 130 190 140 215 Q 120 225 110 205 Z" />
+    </g>
+    <g fill="#10B981" opacity="0.3" transform="translate(670, 440) rotate(35)">
+      <path d="M 0 0 Q 15 -15 35 5 Q 15 20 0 0 Z" />
+      <path d="M 15 -10 Q 30 -25 40 0 Q 20 10 15 -10 Z" />
+    </g>
+  </g>
+
+  
+  <g id="floating-cv" filter="url(#card-shadow)" transform="translate(115, 140) rotate(-4)">
+    <rect x="0" y="0" width="165" height="235" rx="14" fill="#FFFFFF" />
+    
+    
+    <rect x="0" y="0" width="165" height="45" rx="14" fill="#07442F" />
+    <rect x="0" y="25" width="165" height="20" fill="#07442F" />
+    
+    
+    <circle cx="32" cy="22" r="13" fill="#FFFFFF" />
+    
+    <circle cx="32" cy="18" r="6" fill="#10B981" />
+    <path d="M 23 29 C 23 25, 41 25, 41 29 Z" fill="#10B981" />
+    
+    
+    <rect x="54" y="14" width="75" height="5" rx="2.5" fill="#FFFFFF" />
+    <rect x="54" y="23" width="50" height="4" rx="2" fill="#34D399" opacity="0.8" />
+    
+    
+    <rect x="15" y="58" width="45" height="5" rx="2.5" fill="#10B981" opacity="0.8" />
+    <line x1="15" y1="71" x2="150" y2="71" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+    <line x1="15" y1="79" x2="125" y2="79" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+    
+    <rect x="15" y="93" width="55" height="5" rx="2.5" fill="#10B981" opacity="0.8" />
+    <line x1="15" y1="107" x2="150" y2="107" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+    <line x1="15" y1="115" x2="135" y2="115" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+    <line x1="15" y1="123" x2="115" y2="123" stroke="#E2E8F0" stroke-width="3" stroke-linecap="round" />
+    
+    <rect x="15" y="137" width="40" height="5" rx="2.5" fill="#10B981" opacity="0.8" />
+    
+    <g transform="translate(15, 150)">
+      <circle cx="5" cy="5" r="5" fill="#34D399" />
+      <polyline points="3,5 4.5,6.5 7,3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="16" y1="5" x2="125" y2="5" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <g transform="translate(15, 166)">
+      <circle cx="5" cy="5" r="5" fill="#34D399" />
+      <polyline points="3,5 4.5,6.5 7,3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="16" y1="5" x2="110" y2="5" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+    </g>
+    <g transform="translate(15, 182)">
+      <circle cx="5" cy="5" r="5" fill="#34D399" />
+      <polyline points="3,5 4.5,6.5 7,3.5" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <line x1="16" y1="5" x2="120" y2="5" stroke="#94A3B8" stroke-width="3" stroke-linecap="round" />
+    </g>
+    
+    
+    <rect x="15" y="202" width="60" height="18" rx="4" fill="#EAF4EE" />
+    <text x="21" y="214" font-family="system-ui, -apple-system, sans-serif" font-size="7.5" font-weight="bold" fill="#07442F">APPROVED</text>
+    <circle cx="145" cy="211" r="8" fill="#FBBF24" />
+    <path d="M 141.5 211 L 144 213.5 L 148.5 208.5" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+  </g>
+
+  
+  <g id="floating-linkedin" filter="url(#card-shadow)" transform="translate(525, 95) rotate(4)">
+    <rect x="0" y="0" width="170" height="135" rx="14" fill="#FFFFFF" />
+    
+    <rect x="0" y="0" width="170" height="35" rx="14" fill="#0284C7" />
+    <rect x="0" y="20" width="170" height="15" fill="#0284C7" />
+    
+    
+    <rect x="140" y="8" width="16" height="16" rx="3" fill="#FFFFFF" />
+    <text x="144" y="21" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="900" fill="#0284C7">in</text>
+    
+    
+    <circle cx="28" cy="38" r="16" fill="#FFFFFF" />
+    <circle cx="28" cy="38" r="13" fill="#E0F2FE" />
+    <circle cx="28" cy="35" r="5.5" fill="#0284C7" />
+    <path d="M 19 46 C 19 42, 37 42, 37 46 Z" fill="#0284C7" />
+    
+    
+    <rect x="52" y="32" width="65" height="6" rx="3" fill="#0F172A" />
+    <rect x="52" y="42" width="85" height="4" rx="2" fill="#64748B" />
+    
+    <line x1="14" y1="65" x2="156" y2="65" stroke="#E2E8F0" stroke-width="2" stroke-linecap="round" />
+    
+    
+    <rect x="14" y="73" width="44" height="14" rx="4" fill="#E0F2FE" />
+    <text x="20" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="bold" fill="#0284C7">Headline</text>
+    
+    <rect x="64" y="73" width="50" height="14" rx="4" fill="#E0F2FE" />
+    <text x="70" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="bold" fill="#0284C7">Summary</text>
+    
+    <rect x="120" y="73" width="36" height="14" rx="4" fill="#E0F2FE" />
+    <text x="125" y="83" font-family="system-ui, -apple-system, sans-serif" font-size="7" font-weight="bold" fill="#0284C7">Skills</text>
+
+    
+    <g transform="translate(14, 98)">
+      <circle cx="6" cy="6" r="6" fill="#10B981" />
+      <path d="M 3.5 6 L 5 7.5 L 8.5 4" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      <rect x="18" y="3" width="95" height="5" rx="2.5" fill="#059669" opacity="0.8" />
+      <rect x="18" y="11" width="70" height="4" rx="2" fill="#94A3B8" opacity="0.6" />
+    </g>
+  </g>
+
+  
+  
+  <g transform="translate(495, 65)" filter="url(#element-shadow)">
+    <path d="M 12 0 L 15.5 7.5 L 24 8.5 L 17.5 14 L 19.5 22 L 12 18 L 4.5 22 L 6.5 14 L 0 8.5 L 8.5 7.5 Z" fill="url(#gold-grad)" />
+  </g>
+  
+  <g transform="translate(190, 75)" filter="url(#element-shadow)">
+    <path d="M 8 0 L 10.3 5 L 16 5.7 L 11.7 9.3 L 13 14.7 L 8 12 L 3 14.7 L 4.3 9.3 L 0 5.7 L 5.7 5 L 8 0 Z" fill="url(#gold-grad)" />
+  </g>
+  
+  <g transform="translate(95, 360) rotate(-5)" filter="url(#element-shadow)">
+    <rect x="0" y="0" width="105" height="28" rx="14" fill="#FFFFFF" />
+    <circle cx="15" cy="14" r="9" fill="#10B981" />
+    <path d="M 11 14 L 13.5 16.5 L 18.5 11.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="31" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#07442F">ATS Friendly</text>
+  </g>
+  
+  <g transform="translate(565, 255) rotate(4)" filter="url(#element-shadow)">
+    <rect x="0" y="0" width="115" height="28" rx="14" fill="#FFFFFF" />
+    <circle cx="15" cy="14" r="9" fill="#F59E0B" />
+    <path d="M 11 14 L 13.5 16.5 L 18.5 11.5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="31" y="18" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="bold" fill="#07442F">Expert Review</text>
+  </g>
+
+  
+  <g id="desk-and-character">
+    
+    <ellipse cx="400" cy="455" rx="215" ry="32" fill="url(#desk-grad)" filter="url(#element-shadow)" />
+    
+    <path d="M 185 455 C 185 475, 615 475, 615 455 L 615 467 C 615 487, 185 487, 185 467 Z" fill="#E2C9AB" />
+    
+    <polygon points="250,470 220,530 235,530 262,470" fill="#C5A880" />
+    <polygon points="550,470 580,530 565,530 538,470" fill="#C5A880" />
+    <polygon points="340,470 345,525 355,525 350,470" fill="#A88B64" opacity="0.6" />
+
+    
+    
+    <g transform="translate(230, 430)">
+      <rect x="0" y="4" width="18" height="22" rx="3" fill="#07442F" />
+      <path d="M 18 8 C 22 8, 22 18, 18 18" fill="none" stroke="#07442F" stroke-width="2.5" stroke-linecap="round" />
+      <ellipse cx="9" cy="4" rx="9" ry="2" fill="#059669" />
+    </g>
+    
+    <g transform="translate(560, 415)">
+      <polygon points="5,25 2,42 16,42 13,25" fill="#FBBF24" />
+      <path d="M 3 25 C -5 10, 0 5, 5 15 C 5 5, 12 10, 9 25" fill="#10B981" />
+      <path d="M 15 25 C 22 10, 18 5, 13 15 C 13 5, 6 10, 9 25" fill="#34D399" />
+      <path d="M 9 25 C 9 10, 12 2, 11 12" fill="#059669" />
+    </g>
+
+    
+    <g id="person">
+      
+      <path d="M 355 220 C 352 165, 448 165, 445 220 C 445 255, 452 285, 440 295 C 430 300, 370 300, 360 295 C 348 285, 355 255, 355 220 Z" fill="#1E293B" />
+
+      
+      <rect x="388" y="260" width="24" height="25" rx="4" fill="#F0B292" />
+
+      
+      <path d="M 370 225 C 370 190, 430 190, 430 225 C 430 258, 418 268, 400 268 C 382 268, 370 258, 370 225 Z" fill="#F0B292" />
+      
+      
+      <circle cx="367" cy="230" r="5" fill="#E09874" />
+      <circle cx="433" cy="230" r="5" fill="#E09874" />
+
+      
+      <path d="M 368 215 C 372 195, 428 195, 432 215 C 432 205, 420 185, 400 185 C 380 185, 368 205, 368 215 Z" fill="#0F172A" />
+      
+      <path d="M 368 212 C 380 198, 400 205, 412 198 C 424 206, 432 212, 424 195 C 412 190, 388 190, 376 195 Z" fill="#0F172A" />
+
+      
+      
+      <path d="M 383 227 Q 388 223 393 227" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+      <path d="M 407 227 Q 412 223 417 227" fill="none" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round" />
+      
+      <path d="M 381 220 Q 388 216 394 220" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 406 220 Q 413 216 419 220" fill="none" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" />
+      
+      <path d="M 398 231 Q 401 237 398 239" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round" />
+      
+      <path d="M 391 246 Q 400 253 409 246" fill="none" stroke="#0F172A" stroke-width="2" stroke-linecap="round" />
+      
+      <circle cx="378" cy="237" r="4" fill="#F87171" opacity="0.4" />
+      <circle cx="422" cy="237" r="4" fill="#F87171" opacity="0.4" />
+
+      
+      <path d="M 325 385 C 315 355, 335 295, 370 282 C 385 278, 415 278, 430 282 C 465 295, 485 355, 475 385 Z" fill="#07442F" />
+      
+      <path d="M 384 280 C 388 290, 412 290, 416 280 Z" fill="#F0B292" />
+      <circle cx="400" cy="286" r="2.5" fill="#FBBF24" />
+
+      
+      <path d="M 340 330 Q 325 385 365 410" fill="none" stroke="#07442F" stroke-width="24" stroke-linecap="round" />
+      <path d="M 365 410 L 390 417" fill="none" stroke="#F0B292" stroke-width="13" stroke-linecap="round" />
+      
+      <path d="M 460 330 Q 475 385 435 410" fill="none" stroke="#07442F" stroke-width="24" stroke-linecap="round" />
+      <path d="M 435 410 L 410 417" fill="none" stroke="#F0B292" stroke-width="13" stroke-linecap="round" />
+    </g>
+
+    
+    <g id="laptop" transform="translate(345, 380)">
+      
+      <polygon points="20,10 90,10 102,60 8,60" fill="#334155" filter="url(#element-shadow)" />
+      <polygon points="23,13 87,13 98,57 12,57" fill="url(#laptop-screen)" />
+      
+      <rect x="25" y="20" width="60" height="28" rx="2" fill="#FFFFFF" opacity="0.95" />
+      <rect x="30" y="24" width="22" height="4" rx="1" fill="#059669" />
+      <rect x="30" y="32" width="50" height="2" rx="1" fill="#94A3B8" />
+      <rect x="30" y="37" width="45" height="2" rx="1" fill="#94A3B8" />
+      <rect x="30" y="42" width="35" height="2" rx="1" fill="#94A3B8" />
+      <circle cx="76" cy="27" r="4" fill="#10B981" />
+      
+      
+      <polygon points="5,60 105,60 115,74 -5,74" fill="#1E293B" />
+      
+      <polygon points="10,63 100,63 106,71 4,71" fill="#0F172A" />
+      
+      <rect x="44" y="70" width="22" height="3" rx="1" fill="#334155" />
+      
+      <polygon points="-5,74 115,74 113,76 -3,76" fill="#475569" />
+    </g>
+  </g>
+
+  
+  <g id="sparkles">
+    
+    <path d="M 145 115 L 148 120 L 153 121 L 149 125 L 150 130 L 145 127 L 140 130 L 141 125 L 137 121 L 142 120 Z" fill="#FBBF24" />
+    
+    <path d="M 640 220 L 642 224 L 647 225 L 643 229 L 644 234 L 640 231 L 636 234 L 637 229 L 633 225 L 638 224 Z" fill="#FBBF24" />
+    
+    <path d="M 280 120 L 290 120 M 285 115 L 285 125" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+    <path d="M 505 250 L 515 250 M 510 245 L 510 255" stroke="#10B981" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>
