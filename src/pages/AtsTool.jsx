@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { docxText } from '../core/docx.js';
+import { pdfText } from '../core/pdf.js';
 import { EndBanner, Hero, Questions, Steps } from '../components/ToolSections.jsx';
 import CheckList from '../components/CheckList.jsx';
 import Field from '../components/Field.jsx';
@@ -21,14 +22,14 @@ const checks = [
   ['Score and tips', 'A score out of 100 by our own rules, with what to fix. Real hiring systems differ.'],
 ];
 const steps = [
-  ['Add your CV', 'Upload a Word or text file, paste the text, or choose a CV you saved here.'],
+  ['Add your CV', 'Upload a PDF, Word or text file, paste the text, or choose a CV you saved here.'],
   ['Add the job description', 'Paste the requirements of the job you want. This step is optional.'],
   ['Read your report', 'See the score, the missing keywords and what to fix.'],
 ];
 const questions = [
   ['How is the ATS score calculated?', 'With a job description, keywords count for 60% and layout and content for 40%. Without one, only layout and content are scored.'],
   ['Is my CV stored or uploaded?', 'No. The file is read inside your browser and is not sent anywhere.'],
-  ['Can I upload a PDF?', 'Not yet. Open the PDF, copy its text and paste it, or upload a Word (.docx) or text file.'],
+  ['Can I upload a PDF?', 'Yes, if you can select the words in it. A scanned PDF is only a picture, so its text cannot be read.'],
   ['How can I raise my score?', 'Fix the items marked Fix, and add the missing words only if they are true for you.'],
 ];
 
@@ -70,21 +71,31 @@ export default function AtsTool() {
   const [file, setFile] = useState('');
   const [fileError, setFileError] = useState('');
   const [over, setOver] = useState(false);
+  const [reading, setReading] = useState(false);
 
   async function load(next) {
     if (!next) return;
     setFile('');
     setFileError('');
+    setReading(true);
     try {
       let text;
-      if (/\.docx$/i.test(next.name)) text = await docxText(next);
+      if (/\.pdf$/i.test(next.name)) text = await pdfText(next);
+      else if (/\.docx$/i.test(next.name)) text = await docxText(next);
       else if (/\.txt$/i.test(next.name)) text = await next.text();
       else throw new Error('type');
+      // A scanned PDF is a picture: it opens, but there are no words in it.
+      if (!text.trim()) {
+        setFileError('No text found in this file. A scanned or photo PDF cannot be read, so paste the text instead.');
+        return;
+      }
       change(setPasted)(text);
       setCvId('');
       setFile(next.name);
     } catch {
-      setFileError('Could not read this file. Use a .docx or .txt file, or paste the text.');
+      setFileError('Could not read this file. Use a PDF, .docx or .txt file, or paste the text.');
+    } finally {
+      setReading(false);
     }
   }
 
@@ -123,9 +134,9 @@ export default function AtsTool() {
                   onDragLeave={() => setOver(false)}
                   onDrop={(e) => { e.preventDefault(); setOver(false); load(e.dataTransfer.files[0]); }}
                 >
-                  <input type="file" accept=".docx,.txt" className="visually-hidden" onChange={(e) => { load(e.target.files[0]); e.target.value = ''; }} />
-                  <strong>{file || tr('Drag your CV here or click to choose')}</strong>
-                  <span>DOCX, TXT</span>
+                  <input type="file" accept=".pdf,.docx,.txt" className="visually-hidden" onChange={(e) => { load(e.target.files[0]); e.target.value = ''; }} />
+                  <strong>{reading ? tr('Reading the file…') : file || tr('Drag your CV here or click to choose')}</strong>
+                  <span>PDF, DOCX, TXT</span>
                 </label>
               )}
               {fileError && mode === 'upload' && <p role="alert">{tr(fileError)}</p>}
