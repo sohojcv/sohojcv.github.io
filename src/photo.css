@@ -1,11 +1,9 @@
 /* The Photo & Signature page, on top of home.css and services.css. */
-.pt-art { position: relative; height: 340px; }
-.pt-art figure { position: absolute; margin: 0; padding: 14px 14px 10px; text-align: center; background: #fff; border: 1px solid var(--edge); border-radius: 18px; box-shadow: 0 18px 36px #0a2b211f; }
-.pt-art figcaption { margin-top: 8px; font-size: 12.5px; font-weight: 600; color: var(--soft); }
-.pt-art-photo { left: 8%; top: 0; width: 240px; }
-.pt-art-photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; border: 2px dashed #7fb59c; border-radius: 8px; background: #eef3f1; }
-.pt-art-sign { right: 4%; bottom: 8px; width: 250px; }
-.pt-art-sign svg { display: block; width: 100%; border: 2px dashed #7fb59c; border-radius: 8px; }
+/* The hero drawing is 1320x1067; the photo sits exactly over its picture box. */
+.pt-art { position: relative; width: 100%; max-width: 560px; margin-inline: auto; }
+.pt-art-bg { display: block; width: 100%; height: auto; }
+.pt-art-face { position: absolute; left: 16.06%; top: 25.4%; width: 29.24%; height: 36.27%; overflow: hidden; border-radius: 6%; background: #dde3e7; }
+.pt-art-face img { position: absolute; width: 161.8%; max-width: none; left: -30.9%; top: -19.1%; }
 
 .pt-card { margin-top: 32px; padding: 20px; background: #fff; border: 1px solid var(--edge); border-radius: 22px; box-shadow: 0 16px 40px #0a2b2114; scroll-margin-top: calc(var(--header) + 16px); }
 .pt-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: #f1f6f3; border-radius: 14px; }
@@ -63,10 +61,6 @@
   .pt-tabs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 700px) {
-  .pt-art { height: 300px; max-width: 360px; margin-inline: auto; width: 100%; }
-  .pt-art-photo { left: 0; width: 170px; }
-  .pt-art-sign { right: 0; bottom: 0; width: 180px; }
-  .pt-art figcaption { font-size: 11px; white-space: nowrap; }
   .pt-card { padding: 14px; }
   .pt-table th, .pt-table td { padding: 10px; font-size: 13px; }
   .pt-table button { white-space: normal; }

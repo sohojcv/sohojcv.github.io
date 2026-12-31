@@ -7,6 +7,7 @@ import { useT } from '../components/i18n.jsx';
 import '../home.css';
 import '../services.css';
 import '../photo.css';
+import heroArt from '../assets/home/photo-hero.webp';
 
 // Common sizes for Bangladesh online job applications (Teletalk). Always check the circular.
 const presets = [
@@ -180,14 +181,8 @@ export default function PhotoTool() {
             </ul>
           </div>
           <div className="pt-art" aria-hidden="true">
-            <figure className="pt-art-photo">
-              <img src={demoData.basics.photo} alt="" />
-              <figcaption>300 × 300 px · Max 100 KB</figcaption>
-            </figure>
-            <figure className="pt-art-sign">
-              <svg viewBox="0 0 220 64"><path d="M8 46C24 8 40 6 36 30s-8 26 6 14 18-24 22-12-2 16 12 6 16-20 20-8 4 12 16 4 14-14 18-4 14 6 24-6 20-10 26-4 14 4 30-8" fill="none" stroke="#1d3f8f" strokeWidth="2.5" strokeLinecap="round" /></svg>
-              <figcaption>300 × 80 px · Max 60 KB</figcaption>
-            </figure>
+            <img className="pt-art-bg" src={heroArt} alt="" width="1320" height="1067" />
+            <span className="pt-art-face"><img src={demoData.basics.photo} alt="" /></span>
           </div>
         </div>
       </section>
