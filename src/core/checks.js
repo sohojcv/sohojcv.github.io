@@ -101,6 +101,8 @@ export function atsScore(layout, match) {
 
 const CLICHES = ['hardworking', 'hard working', 'hard-working', 'team player', 'go-getter', 'self-motivated', 'dynamic', 'passionate', 'detail-oriented', 'synergy', 'think outside the box', 'quick learner', 'sincere', 'punctual'];
 
+export const wordCount = (text) => words(text).length;
+
 export function summaryChecks(text) {
   const count = words(text).length;
   const sentences = text.split(/[.!?।]+\s/).filter((s) => s.trim());

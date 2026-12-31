@@ -7,7 +7,7 @@ import '../toolpage.css';
 
 // The parts every new-look tool page shares: the hero on top, and below the tool
 // the three steps, the privacy note, the questions and the closing banner.
-export function Hero({ pill = 'Free career tool', title, text, ticks, art, children }) {
+export function Hero({ pill = 'Free career tool', title, text, ticks, art, children, actions }) {
   const tr = useT();
   return (
     <section className="h-hero">
@@ -18,6 +18,7 @@ export function Hero({ pill = 'Free career tool', title, text, ticks, art, child
           <p>{tr(text)}</p>
           {children}
           <ul className="h-ticks">{ticks.map((t) => <li key={t}>{tr(t)}</li>)}</ul>
+          {actions}
         </div>
         <div className="tp-art">{art}</div>
       </div>
