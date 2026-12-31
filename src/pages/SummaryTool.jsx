@@ -4,6 +4,7 @@ import { EndBanner, Hero, Questions, Steps } from '../components/ToolSections.js
 import CheckList from '../components/CheckList.jsx';
 import Field from '../components/Field.jsx';
 import { summaryChecks, wordCount } from '../core/checks.js';
+import summaryArt from '../assets/home/summary-hero.webp';
 import { useT } from '../components/i18n.jsx';
 import '../summary.css';
 
@@ -44,21 +45,6 @@ function Gauge({ score }) {
       {score > 0 && <path d="M18 100a82 82 0 0 1 164 0" pathLength="100" strokeDasharray={`${score} 100`} />}
       <text x="100" y="96">{score ?? '–'}<tspan>/100</tspan></text>
     </svg>
-  );
-}
-
-function Art() {
-  return (
-    <div className="sm-art tp-float" aria-hidden="true">
-      <div className="sm-sheet">
-        <b>Professional Summary</b>
-        <div className="sm-score"><span>Summary score<strong>84/100 (Good)</strong></span><Gauge score={84} /></div>
-        <p>IT professional with 4+ years of experience in network administration and user support.</p>
-        <ul><li>Good length</li><li>Mentions experience</li><li className="warn">Add one measurable result</li></ul>
-      </div>
-      <i>✓</i>
-      <svg className="sm-pen" viewBox="0 0 24 24"><path d="M3 21l2-7L16 3l5 5-11 11zM5 14l5 5M3 21l5-5" /></svg>
-    </div>
   );
 }
 
@@ -104,7 +90,7 @@ export default function SummaryTool() {
             <Link className="h-btn" to="/templates">{tr('Browse templates')}</Link>
           </div>
         )}
-        art={<Art />}
+        art={<img className="tp-float" src={summaryArt} alt="" width="1152" height="864" />}
       />
       <div className="h-wrap">
         <div className="pt-card" ref={card}>

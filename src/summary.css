@@ -22,27 +22,7 @@
 .sm-tips article { display: flex; gap: 16px; align-items: flex-start; }
 .sm-tips svg { flex: none; width: 42px; height: 42px; padding: 9px; fill: none; stroke: var(--g); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; background: #e6f3ea; border-radius: 12px; }
 
-.sm-art { position: relative; max-width: 440px; margin-inline: auto; padding: 26px 34px; text-align: left; }
-.sm-art::before { content: ''; position: absolute; inset: 0; background: #dcede3; border-radius: 46% 54% 42% 58% / 55% 45% 55% 45%; }
-.sm-sheet { position: relative; padding: 22px; background: #fff; border: 1px solid var(--edge); border-radius: 16px; box-shadow: 0 18px 36px #0a2b211f; }
-.sm-sheet > b { font-size: 18px; }
-.sm-score { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 14px; font-size: 13px; background: #e6f3ea; border-radius: 10px; }
-.sm-score strong { display: block; font-size: 16px; color: var(--g); }
-.sm-score .sm-gauge { width: 76px; }
-.sm-score text { display: none; }
-.sm-sheet p { margin: 14px 0; padding-right: 20px; font-size: 14px; line-height: 1.6; }
-.sm-sheet ul { margin: 0; padding: 0 36px 0 0; font-size: 13.5px; list-style: none; }
-.sm-sheet li { display: flex; gap: 8px; margin-top: 6px; }
-.sm-sheet li::before { content: '✓'; font-weight: 800; color: var(--g); }
-.sm-sheet li.warn::before { content: '!'; color: #c26a00; }
-.sm-art > i { position: absolute; top: 34%; right: 14px; display: grid; place-items: center; width: 42px; height: 42px; font-style: normal; font-weight: 800; color: #fff; background: var(--g); border: 3px solid #fff; border-radius: 50%; }
-.sm-pen { position: absolute; right: 6px; bottom: 26px; width: 92px; height: 92px; fill: var(--g); stroke: #fff; stroke-width: .8; stroke-linejoin: round; }
-
 @media (max-width: 960px) {
+  .sm-actions { justify-content: center; }
   .sm-tips { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 480px) {
-  .sm-art { padding: 16px 14px; }
-  .sm-art > i { right: 0; }
-  .sm-pen { width: 60px; height: 60px; }
 }
