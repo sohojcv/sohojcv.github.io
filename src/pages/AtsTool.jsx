@@ -11,7 +11,7 @@ import { pickFields } from '../core/fields.js';
 import { normalizeData } from '../core/schema.js';
 import { listCVs } from '../services/storage.js';
 import { getTemplate } from '../templates/registry.js';
-import { AtsArt } from '../components/ToolArt.jsx';
+import atsArt from '../assets/home/ats-hero.webp';
 import { useT } from '../components/i18n.jsx';
 
 const label = (word) => (word === 'i.t' ? 'IT' : word);
@@ -105,7 +105,7 @@ export default function AtsTool() {
         title="ATS Checker"
         text="Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system."
         ticks={['Keyword matching', 'Layout and content checks', 'Missing words list', 'Nothing is uploaded']}
-        art={<AtsArt />}
+        art={<img className="tp-float" src={atsArt} alt="" width="1152" height="864" />}
       />
       <div className="h-wrap">
         <div className="pt-card">

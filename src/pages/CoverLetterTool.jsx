@@ -4,7 +4,7 @@ import Field from '../components/Field.jsx';
 import { styles, writeLetter } from '../core/coverLetter.js';
 import { saveBlob } from '../core/image.js';
 import { exportPDF } from '../services/export.js';
-import { LetterArt } from '../components/ToolArt.jsx';
+import letterArt from '../assets/home/letter-hero.webp';
 import { useT } from '../components/i18n.jsx';
 
 const empty = { name: '', job: '', company: '', manager: '', skills: '', achievement: '', why: '' };
@@ -69,7 +69,7 @@ export default function CoverLetterTool() {
         title="Cover Letter Generator"
         text="Fill in your details, pick a style, then edit any sentence. Nothing leaves your browser."
         ticks={['For any job title', 'Five tones', 'Every sentence can be edited', 'Nothing is uploaded']}
-        art={<LetterArt />}
+        art={<img className="tp-float" src={letterArt} alt="" width="1152" height="864" />}
       />
       <div className="h-wrap">
         <div className="pt-card">

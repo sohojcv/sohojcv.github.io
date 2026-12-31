@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { adjustImage, drawFrame, exportFrame, saveBlob } from '../core/image.js';
-import { PassportArt } from '../components/ToolArt.jsx';
+import passportArt from '../assets/home/passport-hero.webp';
 import { EndBanner, Hero, Questions, Steps } from '../components/ToolSections.jsx';
 import { useT } from '../components/i18n.jsx';
 
@@ -139,7 +139,7 @@ export default function PassportTool() {
         title="Passport Photo"
         text="Crop a photo to the size you need. The image never leaves your device."
         ticks={['Passport and visa sizes', 'Oval face guide', '300 DPI for printing', 'No sign up']}
-        art={<PassportArt />}
+        art={<img className="tp-float" src={passportArt} alt="" width="1152" height="864" />}
       />
 
       <div className="h-wrap">
