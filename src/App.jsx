@@ -16,6 +16,7 @@ import SummaryTool from './pages/SummaryTool.jsx';
 import Support from './pages/Support.jsx';
 import Gallery from './pages/Gallery.jsx';
 import Templates from './pages/Templates.jsx';
+import { toolAtAddress } from './core/tools.js';
 import { trackPage } from './services/analytics.js';
 import useSmoothLocation from './components/useSmoothLocation.js';
 import Editor from './pages/Editor.jsx';
@@ -36,6 +37,14 @@ export default function App() {
   useEffect(() => {
     trackPage(location.pathname);
   }, [location.pathname]);
+
+  // Leaving a tool's own address: drop its name, so the next page is not /tool-name/#/page.
+  const raw = useLocation();
+  useEffect(() => {
+    if (window.location.hash && toolAtAddress({ pathname: window.location.pathname, hash: '' })) {
+      window.history.replaceState(window.history.state, '', `${import.meta.env.BASE_URL}${window.location.hash}`);
+    }
+  }, [raw]);
 
   return (
     <>

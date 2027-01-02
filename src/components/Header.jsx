@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { tools } from '../core/tools.js';
 import { newLook } from '../core/look.js';
+import useAppLocation from './useAppLocation.js';
+import ToolLink from './ToolLink.jsx';
 import HomeLink from './HomeLink.jsx';
 import { LanguageSwitch, useT } from './i18n.jsx';
 
@@ -10,7 +12,7 @@ const isDesktop = () => window.matchMedia('(min-width: 801px)').matches;
 
 export default function Header() {
   const tr = useT();
-  const { pathname } = useLocation();
+  const { pathname } = useAppLocation();
   const [open, setOpen] = useState(false); // mobile menu
   const [toolsOpen, setToolsOpen] = useState(false);
 
@@ -50,7 +52,7 @@ export default function Header() {
             <div className="submenu">
               {tools.map((t) =>
                 t.ready ? (
-                  <Link key={t.path} to={t.path} onClick={close}>{tr(t.name)}</Link>
+                  <ToolLink key={t.path} to={t.path} onClick={close}>{tr(t.name)}</ToolLink>
                 ) : (
                   <span key={t.path}>{tr(t.name)} <small>{tr('Coming soon')}</small></span>
                 ),

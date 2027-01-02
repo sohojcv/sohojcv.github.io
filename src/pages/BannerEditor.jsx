@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Link, useSearchParams } from 'react-router-dom';
+import { useSearchParams } from 'react-router-dom';
+import ToolLink from '../components/ToolLink.jsx';
 import { BANNER, designs, recolour } from '../core/banner.js';
 import { deleteBannerDesign, listBannerDesigns, loadBannerDraft, saveBannerDesign, saveBannerDraft } from '../services/storage.js';
 import BannerCanvas from '../components/BannerCanvas.jsx';
@@ -178,7 +179,7 @@ export default function BannerEditor() {
   return (
     <div className="studio cs-page">
       <div className="cs-bar">
-        <Link className="cs-back" to="/tools/banner"><StudioIcon name="arrow" />{tr('Back to Templates')}</Link>
+        <ToolLink className="cs-back" to="/tools/banner"><StudioIcon name="arrow" />{tr('Back to Templates')}</ToolLink>
         <input className="cs-title" value={design.name} maxLength={60} placeholder={tr('Untitled LinkedIn Cover')} aria-label={tr('Design name')} onChange={(e) => setDesign({ ...design, name: e.target.value })} />
         <div className="cs-actions">
           <button type="button" className="cs-icon" disabled={!history.canUndo} onClick={history.undo} aria-label={tr('Undo')}><StudioIcon name="undo" /></button>

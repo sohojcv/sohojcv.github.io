@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
-import { useLocation } from 'react-router-dom';
+import useAppLocation from './useAppLocation.js';
 
 // Returns the location to render, cross-fading from the old page to the new one.
 // Browsers without View Transitions switch at once (CSS adds a fade-in there).
 export default function useSmoothLocation() {
-  const location = useLocation();
+  const location = useAppLocation();
   const [shown, setShown] = useState(location);
 
   useEffect(() => {

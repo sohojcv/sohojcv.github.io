@@ -1,4 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
+import ToolLink from './ToolLink.jsx';
 import { tools } from '../core/tools.js';
 import { templates } from '../templates/registry.js';
 import { useT } from './i18n.jsx';
@@ -9,7 +10,7 @@ const Column = ({ title, links }) => (
   <div>
     <h2>{title}</h2>
     <ul>
-      {links.map(([to, label]) => <li key={to}><Link to={to}>{label}</Link></li>)}
+      {links.map(([to, label]) => <li key={to}><ToolLink to={to}>{label}</ToolLink></li>)}
     </ul>
   </div>
 );

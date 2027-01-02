@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import ToolLink from '../components/ToolLink.jsx';
 import { Link } from 'react-router-dom';
 import TemplateViewer from '../components/TemplateViewer.jsx';
 import Thumbnail from '../components/Thumbnail.jsx';
@@ -53,7 +54,7 @@ export default function Gallery() {
       <div className="h-body">
         <h3>{tr(t.name)}</h3>
         <p>{tr(t.text)}</p>
-        {t.ready ? <Link className="h-btn" to={t.path}>{tr(t.action)}<span aria-hidden="true">↗</span></Link> : <span className="soon">{tr('Coming soon')}</span>}
+        {t.ready ? <ToolLink className="h-btn" to={t.path}>{tr(t.action)}<span aria-hidden="true">↗</span></ToolLink> : <span className="soon">{tr('Coming soon')}</span>}
       </div>
     </article>
   );

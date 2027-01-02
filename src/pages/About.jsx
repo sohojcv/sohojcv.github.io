@@ -1,3 +1,4 @@
+import ToolLink from '../components/ToolLink.jsx';
 import { Link } from 'react-router-dom';
 import { useRef } from 'react';
 import Icon from '../components/Icon.jsx';
@@ -104,11 +105,11 @@ export default function About() {
           </div>
           <div className="tp-tools">
             {cards.map(([to, image, title, text]) => (
-              <Link key={to} to={to}>
+              <ToolLink key={to} to={to}>
                 <span><img src={picture(image)} alt="" loading="lazy" /></span>
                 <h3>{tr(title)}</h3>
                 <p>{tr(text)}</p>
-              </Link>
+              </ToolLink>
             ))}
           </div>
         </div>
