@@ -75,7 +75,7 @@ export default function Gallery() {
               {ticks.map((t) => <li key={t}>{tr(t)}</li>)}
             </ul>
           </div>
-          <img className="h-scene" src={hero} alt="" width="617" height="505" />
+          <img className="h-scene" src={hero} fetchPriority="high" alt="" width="617" height="505" />
         </div>
         <div className="h-wrap h-formats">
           <strong><img src={picture('i-globe')} alt="" width="16" height="16" />{tr('Country formats')}</strong>

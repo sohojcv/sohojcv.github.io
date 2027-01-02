@@ -105,7 +105,7 @@ export default function AtsTool() {
         title="ATS Checker"
         text="Check keywords and layout. It follows simple rules in your browser; it is a guide, not a real hiring system."
         ticks={['Keyword matching', 'Layout and content checks', 'Missing words list', 'Nothing is uploaded']}
-        art={<img className="tp-float" src={atsArt} alt="" width="1152" height="864" />}
+        art={<img className="tp-float" src={atsArt} fetchPriority="high" alt="" width="1152" height="864" />}
       />
       <div className="h-wrap">
         <div className="pt-card">

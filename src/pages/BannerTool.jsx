@@ -228,7 +228,7 @@ export default function BannerTool() {
               {trust.map(([name, label]) => <li key={label}><i><StudioIcon name={name} size={12} /></i>{tr(label)}</li>)}
             </ul>
           </div>
-          <img className="s-art" src={hero} alt={tr('A tablet showing a LinkedIn profile with a banner')} width="647" height="495" />
+          <img className="s-art" src={hero} fetchPriority="high" alt={tr('A tablet showing a LinkedIn profile with a banner')} width="647" height="495" />
         </div>
       </section>
 

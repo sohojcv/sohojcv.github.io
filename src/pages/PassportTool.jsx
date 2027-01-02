@@ -139,7 +139,7 @@ export default function PassportTool() {
         title="Passport Photo"
         text="Crop a photo to the size you need. The image never leaves your device."
         ticks={['Passport and visa sizes', 'Oval face guide', '300 DPI for printing', 'No sign up']}
-        art={<img className="tp-float" src={passportArt} alt="" width="1152" height="864" />}
+        art={<img className="tp-float" src={passportArt} fetchPriority="high" alt="" width="1152" height="864" />}
       />
 
       <div className="h-wrap">

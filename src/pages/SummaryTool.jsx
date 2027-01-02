@@ -90,7 +90,7 @@ export default function SummaryTool() {
             <Link className="h-btn" to="/templates">{tr('Browse templates')}</Link>
           </div>
         )}
-        art={<img className="tp-float" src={summaryArt} alt="" width="1152" height="864" />}
+        art={<img className="tp-float" src={summaryArt} fetchPriority="high" alt="" width="1152" height="864" />}
       />
       <div className="h-wrap">
         <div className="pt-card" ref={card}>

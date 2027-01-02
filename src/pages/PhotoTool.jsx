@@ -181,7 +181,7 @@ export default function PhotoTool() {
             </ul>
           </div>
           <div className="pt-art" aria-hidden="true">
-            <img className="pt-art-bg" src={heroArt} alt="" width="1320" height="1067" />
+            <img className="pt-art-bg" src={heroArt} fetchPriority="high" alt="" width="1320" height="1067" />
             <span className="pt-art-face"><img src={demoData.basics.photo} alt="" /></span>
           </div>
         </div>

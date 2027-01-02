@@ -81,7 +81,7 @@ export default function Services() {
             </div>
             <ul className="h-ticks">{ticks.map((t) => <li key={t}>{tr(t)}</li>)}</ul>
           </div>
-          <img className="h-scene" src={hero} alt="" width="800" height="560" />
+          <img className="h-scene" src={hero} fetchPriority="high" alt="" width="800" height="560" />
         </div>
       </section>
 

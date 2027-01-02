@@ -43,7 +43,7 @@ export default function About() {
         title="About SohojCV"
         text="SohojCV is a free tool for making a clean CV: pick a template, fill in the form, check the live preview and save it as a PDF."
         ticks={['Free to use', 'No watermark', 'No sign up', 'Saved on your device']}
-        art={<img src={picture('hero')} alt="" width="600" height="450" />}
+        art={<img src={picture('hero')} fetchPriority="high" alt="" width="600" height="450" />}
       >
         <div className="h-actions">
           <Link className="h-btn solid" to="/">{tr('Make your CV')}<span aria-hidden="true">→</span></Link>
