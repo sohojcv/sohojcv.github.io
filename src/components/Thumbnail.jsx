@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ThumbnailContext } from './CvName.jsx';
 import Preview from './Preview.jsx';
 
 // Non-interactive miniature of the first page of a CV.
@@ -19,7 +20,11 @@ export default function Thumbnail({ template, data }) {
 
   return (
     <div className="thumb" ref={node} aria-hidden="true" inert>
-      {near && <Preview template={template} data={data} />}
+      {near && (
+        <ThumbnailContext.Provider value>
+          <Preview template={template} data={data} />
+        </ThumbnailContext.Provider>
+      )}
     </div>
   );
 }

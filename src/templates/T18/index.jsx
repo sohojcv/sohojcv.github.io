@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -60,7 +61,7 @@ export default function T18({ data }) {
       <header>
         {basics.photo && <img className="t18-photo" src={basics.photo} alt="" />}
         <div>
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <div className="t18-title">{basics.title}</div>}
           {contacts.length > 0 && (
             <ul className="t18-contacts">

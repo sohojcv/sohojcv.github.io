@@ -1,5 +1,5 @@
 .t09 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.55; overflow-wrap: anywhere; }
-.t09 h1, .t09 h2, .t09 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t09 :is(h1, cv-name), .t09 h2, .t09 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
 .t09 h3 { font-size: 9pt; font-weight: 700; }
 .t09 p { margin: 1.5mm 0 0; text-align: justify; white-space: pre-line; }
 .t09 ul { margin: 2mm 0 0; padding-left: 5mm; list-style: circle; }
@@ -30,8 +30,8 @@
 .t09 aside section { padding: 0 1mm; }
 .t09 aside h2 { margin: 0 -1mm 5mm; padding: 2.5mm 0; background: #f0f1f1; font-size: 9pt; text-align: center; text-transform: uppercase; }
 .t09 header { text-align: center; margin-bottom: 6mm; }
-.t09 h1 { font-size: 24pt; font-weight: 400; }
-.t09 h1 strong { font-weight: 700; }
+.t09 :is(h1, cv-name) { font-size: 24pt; font-weight: 400; }
+.t09 :is(h1, cv-name) strong { font-weight: 700; }
 .t09 header p { text-align: center; text-transform: uppercase; }
 .t09 .t09-body > div h2 { margin-bottom: 4mm; padding: 2mm 0; border-block: 1px solid #aaa; font-size: 9pt; text-align: center; text-transform: uppercase; }
 .t09 .t09-bar i { position: relative; background: #555; }

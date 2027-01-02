@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -84,7 +85,7 @@ export default function T21({ data }) {
           </Arrange>
         </aside>
         <div className="t21-main">
-          <h1>{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</h1>
+          <CvName>{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</CvName>
           {text(basics.summary) && <section><h2>Profile</h2><p>{basics.summary}</p></section>}
           <Arrange order={data.order}>
             <Section sid="experience" title="Work Experience" className="t21-line" items={data.experience} render={(e) => (

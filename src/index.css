@@ -9,8 +9,9 @@
 html { scroll-behavior: smooth; }
 body { margin: 0; font-family: 'Inter Variable', system-ui, 'Noto Sans Bengali', sans-serif; font-size: 16px; line-height: 1.5; background: var(--desk); color: var(--ink); }
 a { color: var(--brand); }
-h1, h2, h3, .brand { font-family: var(--display); }
-h1, h2, h3 { line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
+:where(cv-name) { display: block; margin-block: .67em; font-size: 2em; font-weight: bold; }
+:is(h1, cv-name), h2, h3, .brand { font-family: var(--display); }
+:is(h1, cv-name), h2, h3 { line-height: 1.2; letter-spacing: -.01em; text-wrap: balance; }
 :focus-visible { outline: 3px solid #e59500; outline-offset: 2px; }
 
 .topbar { position: sticky; top: 0; z-index: 20; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; height: var(--header); padding: 0 max(20px, calc((100% - 1136px) / 2)); background: rgb(255 255 255 / .94); backdrop-filter: blur(10px) saturate(1.4); -webkit-backdrop-filter: blur(10px) saturate(1.4); border-bottom: 2px solid var(--gold); box-shadow: 0 4px 16px #13231e12; view-transition-name: topbar; }
@@ -68,7 +69,7 @@ main { min-height: 70vh; }
 .hero .btn-primary:hover:not(:disabled) { background: #e3b83f; border-color: #e3b83f; box-shadow: 0 6px 0 #9c7a1c, 0 12px 24px #0006; }
 .logo { display: block; width: auto; height: 38px; }
 .hero-copy { max-width: 780px; margin: 0 auto; }
-.hero-copy h1 { margin: 18px 0 14px; font-size: clamp(36px, 6vw, 62px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
+.hero-copy :is(h1, cv-name) { margin: 18px 0 14px; font-size: clamp(36px, 6vw, 62px); line-height: 1.08; letter-spacing: -.02em; text-wrap: balance; }
 .hero-copy p { max-width: 52ch; margin: 0 auto 26px; font-size: var(--t-lead); color: #c5d8d0; }
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 .hero-copy .btn { padding: 13px 28px; }
@@ -117,7 +118,7 @@ main { min-height: 70vh; }
 .thumb { aspect-ratio: 210 / 297; overflow: hidden; background: #fff; color: #000; pointer-events: none; text-align: left; }
 
 .page-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
-.page-head h1 { margin: 0; }
+.page-head :is(h1, cv-name) { margin: 0; }
 .file-btn:focus-within { outline: 3px solid #e59500; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
 .empty { padding: 48px 20px; text-align: center; background: #fff; border: 2px dashed var(--line); border-radius: var(--radius-lg); }
@@ -187,7 +188,7 @@ fieldset button:disabled { opacity: .4; cursor: default; }
 .draft { width: 100%; height: 440px; margin-bottom: 12px; padding: 16px; font: inherit; line-height: 1.7; color: var(--ink); border: 1px solid var(--line); border-radius: 10px; resize: vertical; overflow-y: auto; scroll-behavior: smooth; }
 .link { padding: 0; font: inherit; color: var(--brand); text-decoration: underline; background: none; border: 0; cursor: pointer; }
 .contact { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 28px; align-items: start; padding-top: 40px; padding-bottom: 48px; }
-.contact h1 { margin: 12px 0 8px; }
+.contact :is(h1, cv-name) { margin: 12px 0 8px; }
 .pill { display: inline-block; padding: 4px 12px; font-size: var(--t-small); font-weight: 600; color: #146247; background: #dff1e8; border: 1px solid #b7ddcb; border-radius: 999px; }
 .info-list { display: grid; gap: 12px; margin: 20px 0; padding: 0; list-style: none; }
 .info-card { display: flex; gap: 14px; padding: 16px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: 0 4px 12px #13231e14; }
@@ -401,7 +402,7 @@ input[type='file'] { max-width: 100%; }
 @media screen { #root { display: flex; flex-direction: column; min-height: 100vh; } #root > main { flex: 1 0 auto; } }
 
 /* Page titles, section titles and page spacing are the same everywhere */
-.prose h1, .templates-page .section-title, .page-head h1, .contact h1, .letter h1 { margin: 0 0 12px; font-size: var(--t-h1); line-height: 1.15; letter-spacing: -.02em; }
+.prose :is(h1, cv-name), .templates-page .section-title, .page-head :is(h1, cv-name), .contact :is(h1, cv-name), .letter :is(h1, cv-name) { margin: 0 0 12px; font-size: var(--t-h1); line-height: 1.15; letter-spacing: -.02em; }
 .section-title, .feature h2, .cta h2 { font-size: var(--t-h2); }
 .section-title { margin-bottom: 10px; }
 .section-text { margin-bottom: 32px; }

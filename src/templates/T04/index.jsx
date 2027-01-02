@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -79,7 +80,7 @@ export default function T04({ data }) {
   return (
     <article className="t04">
       <header>
-        <h1>{basics.name}</h1>
+        <CvName>{basics.name}</CvName>
         {text(basics.title) && <p className="t04-title">{basics.title}</p>}
         {contacts.length > 0 && (
           <div className="t04-contacts">

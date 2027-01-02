@@ -1,5 +1,5 @@
 .t16 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.5; overflow-wrap: anywhere; }
-.t16 h1, .t16 h2, .t16 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t16 :is(h1, cv-name), .t16 h2, .t16 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
 .t16 h2 { margin-bottom: 3mm; font-size: 9.5pt; text-transform: uppercase; }
 .t16 h3 { font-size: 9pt; font-weight: 700; }
 .t16 h3 span { color: #777; }
@@ -23,7 +23,7 @@
 .t16 .t16-bar { display: block; position: relative; height: 1.8mm; background: #ddd; }
 .t16 .t16-bar i { display: block; height: 100%; background: #555; }
 .t16 { padding: 9mm 14mm 6mm; }
-.t16 h1, .t16 h2 { font-family: 'Times New Roman', Times, 'Noto Sans Bengali', serif; }
+.t16 :is(h1, cv-name), .t16 h2 { font-family: 'Times New Roman', Times, 'Noto Sans Bengali', serif; }
 .t16 h2 { font-size: 10.5pt; font-style: italic; }
 .t16 > .t16-contacts { display: flex; justify-content: space-between; gap: 6mm; padding: 1.5mm 2mm; border-block: 1px solid #555; font-weight: 700; color: #222; }
 .t16 > .t16-contacts { font-size: 7.4pt; }
@@ -33,7 +33,7 @@
 .t16 .t16-body { display: grid; grid-template-columns: 49mm minmax(0, 1fr); }
 .t16 aside { padding: 6mm 6mm 6mm 0; border-right: 1px solid #555; }
 .t16 .t16-photo { display: block; width: 100%; height: 52mm; object-fit: cover; margin-bottom: 4mm; }
-.t16 h1 { font-size: 22pt; line-height: 1.05; text-transform: uppercase; overflow-wrap: break-word; }
+.t16 :is(h1, cv-name) { font-size: 22pt; line-height: 1.05; text-transform: uppercase; overflow-wrap: break-word; }
 .t16 .t16-title { text-transform: uppercase; margin: 2mm 0 6mm; }
 .t16 .t16-main { padding: 6mm 0 6mm 7mm; }
 .t16 .t16-dotted .t16-item { position: relative; padding-left: 5mm; }

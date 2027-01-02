@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -90,7 +91,7 @@ export default function T17({ data }) {
   return (
     <article className="t17">
       <header>
-        <h1>{basics.name}</h1>
+        <CvName>{basics.name}</CvName>
         {basics.photo && <img className="t17-photo" src={basics.photo} alt="" />}
         <Contacts basics={basics} />
       </header>

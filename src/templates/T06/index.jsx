@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -92,7 +93,7 @@ export default function T06({ data }) {
       <header className={basics.photo ? 'has-photo' : ''}>
         {basics.photo && <img className="t06-photo" src={basics.photo} alt="" />}
         <div className="t06-band">
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <p className="t06-title">{basics.title}</p>}
         </div>
         <div className="t06-contacts">

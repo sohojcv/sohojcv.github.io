@@ -1,5 +1,5 @@
 .t08 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #555; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.6pt; line-height: 1.55; overflow-wrap: anywhere; }
-.t08 h1, .t08 h2, .t08 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
+.t08 :is(h1, cv-name), .t08 h2, .t08 h3 { margin: 0; color: #222; font-family: inherit; letter-spacing: normal; line-height: 1.3; }
 .t08 h3 { font-size: 9pt; font-weight: 700; }
 .t08 p { margin: 1.5mm 0 0; text-align: justify; white-space: pre-line; }
 .t08 ul { margin: 2mm 0 0; padding-left: 5mm; list-style: circle; }
@@ -21,8 +21,8 @@
 .t08 { padding: 12mm 14mm 0; }
 .t08 header { display: flex; justify-content: space-between; align-items: flex-start; gap: 10mm; margin-bottom: 8mm; }
 .t08 .t08-name { flex: 1; min-width: 0; }
-.t08 h1 { font-size: 23pt; font-weight: 400; }
-.t08 h1 strong { font-weight: 700; }
+.t08 :is(h1, cv-name) { font-size: 23pt; font-weight: 400; }
+.t08 :is(h1, cv-name) strong { font-weight: 700; }
 .t08 header .t08-title { margin: 3mm 0 5mm; text-transform: uppercase; border-bottom: 1px solid #999; }
 .t08 .t08-title span { display: inline-block; padding: 0 2mm; color: #fff; background: #231f20; font-family: 'Times New Roman', Times, serif; }
 .t08 .t08-contact { flex: none; width: 58mm; border: 1px solid #999; }

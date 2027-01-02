@@ -1,5 +1,5 @@
 .t27 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #3a3a3a; font-family: Poppins, 'Segoe UI', Arial, 'Noto Sans Bengali', sans-serif; font-size: 8.8pt; line-height: 1.5; overflow-wrap: anywhere; }
-.t27 h1, .t27 h2, .t27 h3 { margin: 0; color: inherit; font-family: Poppins, 'Segoe UI', Arial, 'Noto Sans Bengali', sans-serif; letter-spacing: normal; line-height: 1.3; }
+.t27 :is(h1, cv-name), .t27 h2, .t27 h3 { margin: 0; color: inherit; font-family: Poppins, 'Segoe UI', Arial, 'Noto Sans Bengali', sans-serif; letter-spacing: normal; line-height: 1.3; }
 .t27 h3 { font-size: 1.06em; font-weight: 700; }
 .t27 p { margin: 1.5mm 0 0; white-space: pre-line; }
 .t27 ul { margin: 1.5mm 0 0; padding-left: 5mm; }
@@ -12,8 +12,8 @@
 .t27 aside section + section { margin-top: 4.5mm; }
 .t27 header { margin-bottom: 6mm; padding: 2mm 3mm 5mm; color: #fff; background: #333637; }
 .t27 .t27-photo { display: block; width: 100%; height: 56mm; margin-bottom: 3mm; object-fit: cover; border: .6mm solid #35aee2; }
-.t27 h1 { font-size: 24pt; font-weight: 800; line-height: 1.05; text-align: center; text-transform: uppercase; }
-.t27 h1 span { display: block; font-size: 16pt; font-weight: 400; }
+.t27 :is(h1, cv-name) { font-size: 24pt; font-weight: 800; line-height: 1.05; text-align: center; text-transform: uppercase; }
+.t27 :is(h1, cv-name) span { display: block; font-size: 16pt; font-weight: 400; }
 .t27 .t27-title { margin-top: 1.5mm; color: #9fdaf4; text-align: center; }
 .t27 header ul { margin: 4mm 0 0; padding: 0; list-style: none; }
 .t27 header li { display: flex; align-items: center; gap: 2.5mm; }

@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -63,7 +64,7 @@ export default function T20({ data }) {
           </Arrange>
         </aside>
         <div className="t20-main">
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <div className="t20-title">{basics.title}</div>}
           {text(basics.summary) && <section><h2>About Me</h2><p>{basics.summary}</p></section>}
           <Arrange order={data.order}>

@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/700.css';
 import './style.css';
@@ -76,7 +77,7 @@ export default function T01({ data }) {
     <article className="t01">
       <header className="t01-header">
         <div>
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <p className="t01-title">{basics.title}</p>}
           <p className="t01-contact">
             <Info icon="phone">{basics.phone}</Info>

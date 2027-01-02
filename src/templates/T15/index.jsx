@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -127,7 +128,7 @@ export default function T15({ data }) {
       <header>
         {basics.photo && <img className="t15-photo" src={basics.photo} alt="" />}
         <div>
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <p className="t15-title">{basics.title}</p>}
         </div>
       </header>

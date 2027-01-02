@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import { sample } from './sample.js';
 import Arrange from '../../components/Arrange.jsx';
@@ -78,7 +79,7 @@ export default function T27({ data }) {
         <aside>
           <header>
             {basics.photo && <img className="t27-photo" src={basics.photo} alt="" />}
-            <h1>{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</h1>
+            <CvName>{first}{rest.length > 0 && <span> {rest.join(' ')}</span>}</CvName>
             {text(basics.title) && <div className="t27-title">{basics.title}</div>}
             {contacts.length > 0 && (
               <ul>{contacts.map(([kind, value], i) => <li key={i}><i><Icon kind={kind} /></i><span>{value}</span></li>)}</ul>

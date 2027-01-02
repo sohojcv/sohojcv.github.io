@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import '@fontsource/carlito/400.css';
 import '@fontsource/carlito/400-italic.css';
 import '@fontsource/carlito/700.css';
@@ -60,7 +61,7 @@ export default function T03({ data }) {
       <Arrange order={data.order}>
         <header>
           <div>
-            <h1>{basics.name}</h1>
+            <CvName>{basics.name}</CvName>
             {text(basics.title) && <p className="t03-title">{basics.title}</p>}
             <dl className="t03-contact">
               {contact.map(([label, value]) => (

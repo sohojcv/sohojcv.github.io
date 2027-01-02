@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -133,7 +134,7 @@ export default function T11({ data }) {
         </aside>
         <div>
           <header>
-            <h1>{basics.name}</h1>
+            <CvName>{basics.name}</CvName>
             {text(basics.title) && <p>{basics.title}</p>}
           </header>
           <Arrange order={data.order}>

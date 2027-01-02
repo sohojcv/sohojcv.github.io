@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -89,7 +90,7 @@ export default function T10({ data }) {
       <div className="t10-body">
         <aside>
           {basics.photo && <img className="t10-photo" src={basics.photo} alt="" />}
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <p className="t10-title">{basics.title}</p>}
           <div className="t10-contact">
             <h2>Contact</h2>

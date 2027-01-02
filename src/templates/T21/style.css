@@ -1,5 +1,5 @@
 .t21 { display: flex; flex-direction: column; width: 210mm; min-height: 297mm; margin: 0 auto; background: #fff; color: #262b30; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; font-size: 8.8pt; line-height: 1.5; overflow-wrap: anywhere; }
-.t21 h1, .t21 h2, .t21 h3 { margin: 0; color: inherit; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; letter-spacing: normal; line-height: 1.3; }
+.t21 :is(h1, cv-name), .t21 h2, .t21 h3 { margin: 0; color: inherit; font-family: Arial, Helvetica, 'Noto Sans Bengali', sans-serif; letter-spacing: normal; line-height: 1.3; }
 .t21 h3 { font-size: 1.06em; font-weight: 700; }
 .t21 p { margin: 1.5mm 0 0; white-space: pre-line; }
 .t21 ul { margin: 1.5mm 0 0; padding-left: 5mm; }
@@ -18,8 +18,8 @@
 .t21 .t21-list .t21-item::before { content: '•'; position: absolute; left: 0; }
 .t21 .t21-list .t21-item + .t21-item { margin-top: 1.8mm; }
 .t21 .t21-main { min-width: 0; padding: 9mm 9mm 8mm 7mm; }
-.t21 h1 { margin-bottom: 6mm; font-size: 26pt; font-weight: 900; line-height: 1.1; text-transform: uppercase; color: #0c0c0c; }
-.t21 h1 span { color: #173953; font-weight: 400; }
+.t21 :is(h1, cv-name) { margin-bottom: 6mm; font-size: 26pt; font-weight: 900; line-height: 1.1; text-transform: uppercase; color: #0c0c0c; }
+.t21 :is(h1, cv-name) span { color: #173953; font-weight: 400; }
 .t21 .t21-main h2 { color: #173953; }
 .t21 .t21-main p { text-align: justify; }
 .t21 .t21-row { display: flex; justify-content: space-between; align-items: baseline; gap: 5mm; }

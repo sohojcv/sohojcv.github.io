@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -92,7 +93,7 @@ export default function T16({ data }) {
       <div className="t16-body">
         <aside>
           {basics.photo && <img className="t16-photo" src={basics.photo} alt="" />}
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <p className="t16-title">{basics.title}</p>}
           <Arrange order={data.order}>
             <Section sid="education" title="Education" className="t16-dotted" items={data.education} render={(e) => (

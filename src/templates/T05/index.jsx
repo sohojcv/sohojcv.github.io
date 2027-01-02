@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -92,7 +93,7 @@ export default function T05({ data }) {
         <aside>
           <Arrange order={data.order}>
             {basics.photo && <img className="t05-photo" src={basics.photo} alt="" />}
-            <h1>{basics.name}</h1>
+            <CvName>{basics.name}</CvName>
             {profiles.length > 0 && (
               <section className="t05-profiles">
                 {profiles.map((p, i) => (

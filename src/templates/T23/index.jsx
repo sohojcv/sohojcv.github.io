@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -74,7 +75,7 @@ export default function T23({ data }) {
       <header>
         {basics.photo && <img className="t23-photo" src={basics.photo} alt="" />}
         <div>
-          <h1>{basics.name}</h1>
+          <CvName>{basics.name}</CvName>
           {text(basics.title) && <div className="t23-title">{basics.title}</div>}
           {contacts.length > 0 && (
             <ul>{contacts.map(([kind, value], i) => <li key={i}><Icon kind={kind} /><span>{value}</span></li>)}</ul>

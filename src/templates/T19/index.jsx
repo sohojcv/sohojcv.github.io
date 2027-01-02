@@ -1,3 +1,4 @@
+import CvName from '../../components/CvName.jsx';
 import './style.css';
 import Arrange from '../../components/Arrange.jsx';
 import customSections from '../../components/customSections.jsx';
@@ -83,7 +84,7 @@ export default function T19({ data }) {
         </aside>
         <div className="t19-main">
           <header>
-            <h1>{basics.name}</h1>
+            <CvName>{basics.name}</CvName>
             {text(basics.title) && <div className="t19-title">{basics.title}</div>}
             {text(basics.summary) && <p>{basics.summary}</p>}
           </header>
